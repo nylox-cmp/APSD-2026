@@ -5,10 +5,11 @@ package apsd.classes.containers.sequences.abstractbases;
 // import apsd.interfaces.containers.base.TraversableContainer;
 // import apsd.interfaces.containers.iterators.MutableBackwardIterator;
 // import apsd.interfaces.containers.iterators.MutableForwardIterator;
-// import apsd.interfaces.containers.sequences.Vector;
+import apsd.interfaces.containers.sequences.Vector;
+
 
 /** Object: Abstract vector base implementation. */
-abstract public class VectorBase<T, Data> {
+abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements Vector<T, Data> {
   // Must implement Vector.
   // T must have a recursive bound.
 
@@ -16,7 +17,7 @@ abstract public class VectorBase<T, Data> {
   /* Fields and constructors                                                  */
   /* ************************************************************************ */
 
-  // protected Data[] arr = null;
+  protected Data[] arr = null;
   // VectorBase()
   // VectorBase(Natural inisize)
   // VectorBase(TraversableContainer<?, Data> con)

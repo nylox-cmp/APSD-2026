@@ -1,18 +1,38 @@
 package apsd.interfaces.containers.iterators;
 
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.traits.Predicate;
+
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.traits.Predicate;
 
 /** Interface: Iteratore in avanti. */
-public interface ForwardIterator<Data> {
+public interface ForwardIterator<Data> extends Iterator<Data>{
   // Must extend Iterator.
 
   /* ************************************************************************ */
   /* Specific member functions of ForwardIterator                             */
   /* ************************************************************************ */
 
-  // Next
-  // DataNNext
-  // ForEachForward
+  default public void Next(){ Next(Natural.ONE);}
+
+  default public void Next(Natural num){
+    if(num == null) return;
+    for(;num.ToLong() > 0;num.Decrement()) DataNNext();
+  }
+
+  default public void Next(long num){
+    if(num > 0) return;
+    for(;num > 0;num--) DataNNext();
+  }
+
+  public Data DataNNext();
+
+  default boolean ForEachForward(Predicate<Data> func) {
+    if (func != null) {
+       while (IsValid()) {
+        if (func.Apply(DataNNext()))  return true;
+       }
+     }
+    return false;
+  }
 
 }

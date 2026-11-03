@@ -7,8 +7,8 @@ public interface Iterator<Data> {
   /* Specific member functions of Iterator                                    */
   /* ************************************************************************ */
 
-  // IsValid
-  // Reset
-  // GetCurrent
+  public boolean IsValid();
+  public void Reset();
+  public Data GetCurrent();
 
 }

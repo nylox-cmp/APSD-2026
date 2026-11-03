@@ -1,10 +1,12 @@
 package apsd.interfaces.containers.sequences;
 
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.InsertableContainer;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.InsertableContainer;
+import apsd.interfaces.containers.iterators.ForwardIterator;
+import apsd.interfaces.traits.Reallocable;
 
 /** Interface: Sequence con supporto all'inserimento di un dato tramite posizione. */
-public interface InsertableAtSequence<T, Data> {
+public interface InsertableAtSequence<T extends InsertableAtSequence<T,Data>, Data> extends InsertableContainer<T,Data>,Sequence<T,Data> {
   // Must extend Sequence and InsertableContainer.
   // T must have a recursive bound.
 
@@ -12,20 +14,35 @@ public interface InsertableAtSequence<T, Data> {
   /* Specific member functions of InsertableAtSequence                        */
   /* ************************************************************************ */
 
-  // InsertAt
-  // InsertFirst
-  // InsertLast
+  public void InsertAt(Data data, Natural indx);
+
+  default public void InsertFirst(Data data){ InsertAt(data,Natural.ZERO); }
+  default public void InsertLast(Data data){ InsertAt(data,Size());}
 
   /* ************************************************************************ */
   /* Override specific member functions from InsertableContainer              */
   /* ************************************************************************ */
 
-  // Insert
+  @Override
+  default public boolean Insert(Data data){ //TODO verificare se sia corretto
+    InsertLast(data);
+    return true;
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from Sequence                         */
   /* ************************************************************************ */
 
-  // SubSequence
+  @Override
+  default public T SubSequence(Natural from, Natural to) {
+    long start = ExcIfOutOfBound(from);
+    long end   = ExcIfOutOfBound(to);
+    if (start > end) throw new IndexOutOfBoundsException("from (" + start + ") > to (" + end + ")");
 
+    T sub = Empty();
+    for (long i = start; i <= end; i++) {
+      sub.InsertLast(GetAt(Natural.Of(i)));
+    }
+    return sub;
+  }
 }
