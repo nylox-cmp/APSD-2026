@@ -17,16 +17,14 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
 
   public Natural Capacity();
 
-  default void Grow(){ Grow(Natural.ONE);}
+  default void Grow(){ Grow(Natural.ZERO);}
 
-  // TODO non allocare una nuova variabile new_dim
   default void Grow(Natural dim){
-    if(dim == null) throw new NullPointerException("Size can't be null");
+    if(dim == null) throw new NullPointerException("Size cant be null");
     double new_dim = (dim.ToLong() + Size().ToLong()) * GROW_FACTOR;
     Realloc(Natural.Of((long) new_dim));
   }
 
-  // TODO non allocare una nuova variabile new_dim
   default void Shrink(){
     double new_dim = Size().ToLong() / SHRINK_FACTOR;
     Realloc(Natural.Of((long) new_dim));

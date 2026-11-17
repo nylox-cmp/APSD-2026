@@ -1,11 +1,13 @@
 package apsd.classes.containers.sequences.abstractbases;
 
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.TraversableContainer;
-// import apsd.interfaces.containers.sequences.DynVector;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.interfaces.containers.sequences.DynVector;
+
+import apsd.interfaces.containers.sequences.DynVector;
 
 /** Object: Abstract dynamic circular vector base implementation. */
-abstract public class DynCircularVectorBase<T, Data> {
+abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T,Data>, Data> extends  CircularVectorBase<T,Data> implements DynVector<T,Data> {
   // Must extend CircularVectorBase.
   // Must implement DynVector.
   // T must have a recursive bound.
@@ -14,40 +16,78 @@ abstract public class DynCircularVectorBase<T, Data> {
   /* Fields and constructors                                                  */
   /* ************************************************************************ */
 
-  // protected long size = 0L;
-  // DynCircularVectorBase()
-  // DynCircularVectorBase(Natural inicapacity)
-  // DynCircularVectorBase(TraversableContainer<?, Data> con)
+  protected long size = 0L;
+
+  public DynCircularVectorBase(){ super(); }
+
+  public DynCircularVectorBase(Natural inicapacity){
+    super(inicapacity);
+  }
+
+  public DynCircularVectorBase(TraversableContainer<?, Data> con){
+  super(con);
+  size = con.Size().ToLong();
+  }
 
   /* ************************************************************************ */
   /* Specific member functions of DynCircularVectorBase                       */
   /* ************************************************************************ */
 
-  // ArrayAlloc
+  @Override
+  protected void ArrayAlloc(Natural newsize){
+    super.ArrayAlloc(newsize);
+    size = 0L;
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */
   /* ************************************************************************ */
 
-  // Size
+  @Override
+  public Natural Size(){ return Natural.Of(size); }
 
   /* ************************************************************************ */
   /* Override specific member functions from ClearableContainer               */
   /* ************************************************************************ */
 
-  // Clear
+  @Override
+  public void Clear(){
+    size = 0L;
+    ArrayAlloc(Natural.ZERO);
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from ReallocableContainer             */
   /* ************************************************************************ */
 
-  // Realloc
+  @Override
+  public void Realloc(Natural newsize){
+    super.Realloc(newsize);
+    size = Math.min(newsize.ToLong(),size);
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from ResizableContainer               */
   /* ************************************************************************ */
 
-  // Expand
-  // Reduce
+  @Override
+  public void Expand(Natural num){
+    if(num == null) throw new NullPointerException("Natural cant be null");
+  	long new_size = size + num.ToLong();
+
+  	if(new_size > Capacity().ToLong()) Grow(Natural.Of(num));
+	size = new_size;
+  }
+
+  @Override
+  public void Reduce(Natural num){
+    if(num == null) throw new NullPointerException("Natural cant be null");
+	long new_size = size - num.ToLong();
+	if(new_size < 0) throw new IllegalArgumentException("num cant be bigger then the Size");
+
+	size = new_size;
+	Shrink();
+	start = start % Capacity().ToLong();
+  }
 
 }

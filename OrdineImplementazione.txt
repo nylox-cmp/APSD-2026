@@ -2,7 +2,7 @@
 1) interfaces/containers/base **X**
 2) interfaces/containers/iterators **X**
 3) interfaces/containers/sequences **X**
-4) classes/containers/sequences
+4) classes/containers/sequences (slide 15) **X**
 5) Test su sequences
 6) interfaces/containers/deqs
 7) interfaces/containers/collections

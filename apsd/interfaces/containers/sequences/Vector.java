@@ -12,8 +12,13 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
   /* ************************************************************************ */
 
   default public void ShiftLeft(Natural begin,Natural end,Natural num){
-	long wr = begin.ToLong() -  num.ToLong();
+  	ExcIfOutOfBound(begin);
+  	ExcIfOutOfBound(end);
+
 	long rd = begin.ToLong();
+	long wr = begin.ToLong() - num.ToLong();
+	ExcIfOutOfBound(Natural.Of(wr));
+
 	while(rd <= end.ToLong()){
 		SetAt(GetAt(Natural.Of(wr)),Natural.Of(rd));
 		rd++;
@@ -26,8 +31,13 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
   }
 
   default public void ShiftRight(Natural begin,Natural end,Natural num){
+  	ExcIfOutOfBound(begin);
+  	ExcIfOutOfBound(end);
+
     long rd = end.ToLong();
 	long wr = end.ToLong() + num.ToLong();
+	ExcIfOutOfBound(Natural.Of(wr));
+
 	while(rd >= begin.ToLong()){
 		SetAt(GetAt(Natural.Of(wr)),Natural.Of(rd));
 		rd--;
@@ -79,7 +89,6 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
   	if (start > end) throw new IndexOutOfBoundsException("from (" + start + ") > to (" + end + ")");
 
   	T sub = Empty();
-  	sub.Realloc(Natural.Of(end - start + 1)); 
   	for (long i = start; i <= end; i++) {
       sub.SetAt(GetAt(Natural.Of(i)),Natural.Of(i - start));
     }

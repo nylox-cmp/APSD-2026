@@ -39,7 +39,6 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Vector<T,
     if (start > end) throw new IndexOutOfBoundsException("from (" + start + ") > to (" + end + ")");
 
 	T sub = Empty();
-	sub.Expand(Natural.Of(end - start + 1));
     for (long i = start; i <= end; i++) {
       sub.InsertLast(GetAt(Natural.Of(i)));
     }
