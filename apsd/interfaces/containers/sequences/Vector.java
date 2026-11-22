@@ -2,6 +2,7 @@ package apsd.interfaces.containers.sequences;
 
 import apsd.classes.utilities.Natural;
 import apsd.interfaces.containers.base.ReallocableContainer;
+import org.hamcrest.core.Is;
 
 public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence<T, Data>,ReallocableContainer<T> {
   // Must extend ReallocableContainer and MutableSequence.
@@ -14,13 +15,13 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
   default public void ShiftLeft(Natural begin,Natural end,Natural num){
   	ExcIfOutOfBound(begin);
   	ExcIfOutOfBound(end);
+  	if (begin.ToLong() > end.ToLong()) throw new IndexOutOfBoundsException("begin must not be greater than end");
 
 	long rd = begin.ToLong();
 	long wr = begin.ToLong() - num.ToLong();
-	ExcIfOutOfBound(Natural.Of(wr));
 
 	while(rd <= end.ToLong()){
-		SetAt(GetAt(Natural.Of(wr)),Natural.Of(rd));
+		if(wr > 0) SetAt(GetAt(Natural.Of(wr)),Natural.Of(rd));
 		rd++;
 		wr++;
 	}
@@ -33,18 +34,19 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
   default public void ShiftRight(Natural begin,Natural end,Natural num){
   	ExcIfOutOfBound(begin);
   	ExcIfOutOfBound(end);
+  	if (begin.ToLong() > end.ToLong()) throw new IndexOutOfBoundsException("begin must not be greater than end");
 
     long rd = end.ToLong();
 	long wr = end.ToLong() + num.ToLong();
-	ExcIfOutOfBound(Natural.Of(wr));
+	System.out.println("DIO MERDA CANE rd " + rd + " wr " + wr + " begin "  + begin.ToLong() + " end " + end.ToLong() + " num " + num.ToLong());
 
 	while(rd >= begin.ToLong()){
-		SetAt(GetAt(Natural.Of(wr)),Natural.Of(rd));
+		if(IsInBound(Natural.Of(wr))) SetAt(GetAt(Natural.Of(wr)),Natural.Of(rd));
 		rd--;
 		wr--;
 	}
 	while(wr >= begin.ToLong()){
-		SetAt(null,Natural.Of(wr));
+		if(IsInBound(Natural.Of(wr))) SetAt(null,Natural.Of(wr));
 		wr--;
 	}
   }
@@ -53,8 +55,8 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
 	  /* Shift Operation Variant                                                  */
 	  /* ************************************************************************ */
 
-  default public void ShiftLeft(Natural pos,Natural num){ ShiftLeft(pos,Size(),num);}
-  default public void ShiftRight(Natural pos,Natural num){ ShiftRight(pos,Size(),num); }
+  default public void ShiftLeft(Natural pos,Natural num){ ShiftLeft(pos,Natural.Of(Size().ToLong() - 1),num);}
+  default public void ShiftRight(Natural pos,Natural num){ ShiftRight(pos,Natural.Of(Size().ToLong() - 1),num);}
 
   default public void ShiftLeft(Natural pos)  { ShiftLeft(pos, Natural.Of(1)); }
   default public void ShiftRight(Natural pos) { ShiftRight(pos, Natural.Of(1)); }

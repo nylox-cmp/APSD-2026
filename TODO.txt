@@ -1,5 +1,0 @@
-2. subsequence capire se la differenza sia solo Realloc o Expand in Sequence? (mi ricordo una frase del prof sul ricliare una funzione ma c'è solo una parte del metodo di mezzo che cambia  , penso che possa essere subsequence)
-4. cercare l'altra box boolena per verificare se abbia senzo il return del predicato **X** (fai un check per vede se lo abbia fatto bene)
-6. Rendere corente i nomi usati nei parametri come dim e size in RallocableContaner
-8. modificare il nome indx in idx (più carino)
-9. dovrei fare il check se num nelle operazioni di shift sia maggiore de size **X**

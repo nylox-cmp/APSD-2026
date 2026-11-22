@@ -64,7 +64,7 @@ public interface MutableSequenceTest<Data, Con extends MutableSequence<Con, Data
       () -> ThisContainer().SetLast(element), "SetLast should throw exception when sequence is empty");
     } else {
       ThisContainer().SetLast(element);
-      assertEquals(element, ThisContainer().GetLast(), "SetLast should modify last element");
+      assertEquals(element, ThisContainer().GetLast(), "SetLast should modify last element" + ThisContainer().GetLast() + " " + element);
     }
     EndTest();
   }

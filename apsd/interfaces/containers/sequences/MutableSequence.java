@@ -26,11 +26,18 @@ public interface MutableSequence<T extends  MutableSequence<T, Data>, Data> exte
   }
 
   default public void SetLast(Data data){
-  	SetAt(data,Size());
+  	if(Size().ToLong() == 0) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
+  	SetAt(data,Natural.Of(Size().ToLong() - 1));
   }
 
   default public void Swap(Natural fst,Natural snd){
-	SetAt(GetNSetAt(GetAt(snd),fst),fst);
+  	if(fst == null || snd == null) throw new NullPointerException("Natural cant be null");
+
+  	Data firstValue = GetAt(fst);
+    Data secondValue = GetAt(snd);
+
+    SetAt(secondValue, fst);
+    SetAt(firstValue, snd);
    }
 
 	  /* ************************************************************************ */

@@ -28,6 +28,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T,Data>, D
   }
 
    protected int GetIdx(Natural idx){
+    System.out.println("  DIO CANE   CIRCULAR VECTOR                                   IDX  " + idx + " CAP " + Capacity().ToLong() + "  SIZE " + Size().ToLong());
     long pos = (start + ExcIfOutOfBound(idx)) % Capacity().ToLong();
     return (int) pos;
   }
@@ -72,13 +73,13 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T,Data>, D
   @Override
   public void ShiftLeft(Natural begin,Natural end,Natural num){
     if(begin.ToLong() == start && end.ToLong() == Size().ToLong()) start = begin.ToLong() + start;
-    else super.ShiftLeft(begin,Natural.Of(end.ToLong() + start),num);
+    else super.ShiftLeft(Natural.Of(GetIdx(begin)),Natural.Of(GetIdx(end)),Natural.Of(end));
   }
 
   @Override
   public void ShiftRight(Natural begin,Natural end,Natural num){
     if(begin.ToLong() == start && end.ToLong() == Size().ToLong()) start = begin.ToLong() + start;
-    else super.ShiftRight(Natural.Of(begin.ToLong() + start),end,num);
+    else super.ShiftRight(Natural.Of(GetIdx(begin)),Natural.Of(GetIdx(end)),Natural.Of(end));
   }
 
 }

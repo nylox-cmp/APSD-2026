@@ -16,7 +16,7 @@ public class DynVector<Data> extends DynLinearVectorBase<DynVector<Data>,Data> {
 
   public DynVector(){ super(); }
   public DynVector(Natural inisize){ super(inisize);}
-  DynVector(TraversableContainer<?, Data> con){ super(con);}
+  public DynVector(TraversableContainer<?, Data> con){ super(con);}
 
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */

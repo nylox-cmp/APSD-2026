@@ -23,7 +23,11 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
   }
 
   default public Data GetFirst(){ return GetAt(Natural.ZERO); }
-  default public Data GetLast(){ return GetAt(Size());}
+
+  default public Data GetLast(){
+    if (Size().ToLong() == 0) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
+   return GetAt(Natural.Of(Size().ToLong() -1));
+   }
 
   default public Natural Search(Data data){
     ForwardIterator<Data> iter = FIterator();
@@ -40,17 +44,18 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
     return count.Get();
   }
 
-  default public boolean IsInBound(Natural indx){
-        if(indx == null || indx.ToLong() > Size().ToLong() || indx.ToLong() < 0) return  false;
+  default public boolean IsInBound(Natural idx){
+        if(idx == null) throw new NullPointerException("Natural cant be null");
+        if(idx.ToLong() >= Size().ToLong()) return  false;
         return true;
   }
 
 
   default long ExcIfOutOfBound(Natural num) {
-    if (num == null) throw new NullPointerException("Natural number cannot be null!");
-    long indx = num.ToLong();
-    if (indx >= Size().ToLong()) throw new IndexOutOfBoundsException("Index out of bounds: " + indx + "; Size: " + Size() + "!");
-    return indx;
+    if (num == null) throw new NullPointerException("Natural cant be null!");
+    long idx = num.ToLong();
+    if (!IsInBound(Natural.Of(idx))) throw new IndexOutOfBoundsException("Index out of bounds: " + idx + "; Size: " + Size() + "!");
+    return idx;
   }
 
   default public boolean IsEqual(Sequence<?,Data> sequence){
