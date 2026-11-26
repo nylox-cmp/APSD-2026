@@ -56,10 +56,14 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T,Data>,
   /* Override specific member functions from ReallocableContainer             */
   /* ************************************************************************ */
 
-   public void Realloc(Natural newsize){
+	@Override
+	public void Realloc(Natural newsize) {
+	if (newsize == null) throw new NullPointerException("Natural cant be null");
+
+	long old_size = size;
 	super.Realloc(newsize);
-	size = Math.min(newsize.ToLong(),size);
-   }
+	size = Math.min(old_size, newsize.ToLong());
+	}
 
   /* ************************************************************************ */
   /* Override specific member functions from ResizableContainer               */

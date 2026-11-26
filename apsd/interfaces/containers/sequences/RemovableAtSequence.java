@@ -12,9 +12,9 @@ public interface RemovableAtSequence<T extends RemovableAtSequence<T, Data>, Dat
   /* Specific member functions of RemovableAtSequence                         */
   /* ************************************************************************ */
 
-  default public void RemoveAt(Natural indx){ AtNRemove(indx);}
+  default public void RemoveAt(Natural idx){ AtNRemove(idx);}
 
-  public Data AtNRemove(Natural indx);
+  public Data AtNRemove(Natural idx);
 
 	  /* ************************************************************************ */
 	  /* Remove Operation Varation							                      */
@@ -31,10 +31,10 @@ public interface RemovableAtSequence<T extends RemovableAtSequence<T, Data>, Dat
   /* ************************************************************************ */
 
   default public boolean Remove(Data data){
-  	Natural indx = Search(data);
-  	if(indx == null) return false;
+  	Natural idx = Search(data);
+  	if(idx == null) return false;
 
-  	RemoveAt(indx);
+  	RemoveAt(idx);
   	return true;
    }
 

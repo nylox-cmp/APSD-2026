@@ -21,7 +21,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
 	long wr = begin.ToLong() - num.ToLong();
 
 	while(rd <= end.ToLong()){
-		if(wr > 0) SetAt(GetAt(Natural.Of(wr)),Natural.Of(rd));
+		if(wr > 0) SetAt(GetAt(Natural.Of(rd)),Natural.Of(wr));
 		rd++;
 		wr++;
 	}
@@ -38,10 +38,9 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
 
     long rd = end.ToLong();
 	long wr = end.ToLong() + num.ToLong();
-	System.out.println("DIO MERDA CANE rd " + rd + " wr " + wr + " begin "  + begin.ToLong() + " end " + end.ToLong() + " num " + num.ToLong());
 
 	while(rd >= begin.ToLong()){
-		if(IsInBound(Natural.Of(wr))) SetAt(GetAt(Natural.Of(wr)),Natural.Of(rd));
+		if(IsInBound(Natural.Of(wr))) SetAt(GetAt(Natural.Of(rd)),Natural.Of(wr));
 		rd--;
 		wr--;
 	}
@@ -49,6 +48,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
 		if(IsInBound(Natural.Of(wr))) SetAt(null,Natural.Of(wr));
 		wr--;
 	}
+
   }
 
 	  /* ************************************************************************ */

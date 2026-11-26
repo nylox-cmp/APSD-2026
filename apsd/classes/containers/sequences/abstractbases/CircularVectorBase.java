@@ -28,7 +28,6 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T,Data>, D
   }
 
    protected int GetIdx(Natural idx){
-    System.out.println("  DIO CANE   CIRCULAR VECTOR                                   IDX  " + idx + " CAP " + Capacity().ToLong() + "  SIZE " + Size().ToLong());
     long pos = (start + ExcIfOutOfBound(idx)) % Capacity().ToLong();
     return (int) pos;
   }
@@ -40,12 +39,12 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T,Data>, D
   @Override
   public void Realloc(Natural newsize){
   	if(newsize == null) throw new NullPointerException("Natural cant be null");
+
     Data[] old_arr = arr;
     long old_start = start;
     long min_size = Math.min(Size().ToLong(), newsize.ToLong());
 
     ArrayAlloc(newsize);
-
     for(long i = 0; i < min_size; i++)
       arr[(int) i] = old_arr[(int) ((old_start + i) % Capacity().ToLong())];
   }
@@ -54,16 +53,18 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T,Data>, D
   /* Override specific member functions from Sequence                         */
   /* ************************************************************************ */
 
-  public Data GetAt(Natural indx){
-    return arr[GetIdx(indx)];
+  @Override
+  public Data GetAt(Natural idx){
+    return arr[GetIdx(idx)];
   }
 
   /* ************************************************************************ */
   /* Override specific member functions from MutableSequence                  */
   /* ************************************************************************ */
 
-  public void SetAt(Data data,Natural indx){
-    arr[GetIdx(indx)] = data;
+  @Override
+  public void SetAt(Data data,Natural idx){
+    arr[GetIdx(idx)] = data;
   }
 
   /* ************************************************************************ */
@@ -73,13 +74,13 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T,Data>, D
   @Override
   public void ShiftLeft(Natural begin,Natural end,Natural num){
     if(begin.ToLong() == start && end.ToLong() == Size().ToLong()) start = begin.ToLong() + start;
-    else super.ShiftLeft(Natural.Of(GetIdx(begin)),Natural.Of(GetIdx(end)),Natural.Of(end));
+    else super.ShiftLeft(Natural.Of(GetIdx(begin)),Natural.Of(GetIdx(end)),num);
   }
 
   @Override
   public void ShiftRight(Natural begin,Natural end,Natural num){
     if(begin.ToLong() == start && end.ToLong() == Size().ToLong()) start = begin.ToLong() + start;
-    else super.ShiftRight(Natural.Of(GetIdx(begin)),Natural.Of(GetIdx(end)),Natural.Of(end));
+    else super.ShiftRight(Natural.Of(GetIdx(begin)),Natural.Of(GetIdx(end)),num);
   }
 
 }

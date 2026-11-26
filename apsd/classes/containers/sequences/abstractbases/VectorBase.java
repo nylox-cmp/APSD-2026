@@ -161,16 +161,16 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
   /* ************************************************************************ */
 
   @Override
-  public Data GetAt(Natural indx){
-   return arr[(int) ExcIfOutOfBound(indx)];}
+  public Data GetAt(Natural idx){
+   return arr[(int) ExcIfOutOfBound(idx)];}
 
   /* ************************************************************************ */
   /* Override specific member functions from MutableSequence                  */
   /* ************************************************************************ */
 
   @Override
-  public void SetAt(Data data,Natural indx){
-  arr[(int) ExcIfOutOfBound(indx)] = data;
+  public void SetAt(Data data,Natural idx){
+  arr[(int) ExcIfOutOfBound(idx)] = data;
   }
 
 }

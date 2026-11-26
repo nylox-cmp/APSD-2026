@@ -14,10 +14,10 @@ public interface MutableSequence<T extends  MutableSequence<T, Data>, Data> exte
   /* Specific member functions of MutableSequence                             */
   /* ************************************************************************ */
 
-  default public void SetAt(Data data,Natural indx){
-  	ExcIfOutOfBound(indx);
+  default public void SetAt(Data data,Natural idx){
+  	ExcIfOutOfBound(idx);
 	MutableForwardIterator<Data> iter = FIterator();
-	iter.Next(indx);
+	iter.Next(idx);
 	iter.SetCurrent(data);
   }
 
@@ -44,10 +44,10 @@ public interface MutableSequence<T extends  MutableSequence<T, Data>, Data> exte
 	  /* Get + Set Operation                                                      */
 	  /* ************************************************************************ */
 
-   default public Data GetNSetAt(Data data,Natural indx){
-  	ExcIfOutOfBound(indx);
+   default public Data GetNSetAt(Data data,Natural idx){
+  	ExcIfOutOfBound(idx);
   	MutableForwardIterator<Data> iter = FIterator();
-	iter.Next(indx);
+	iter.Next(idx);
 	final Data old_data = iter.GetCurrent();
 	iter.SetCurrent(data);
 	return old_data;

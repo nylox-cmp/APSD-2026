@@ -15,10 +15,10 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
   /* Specific member functions of Sequence                                    */
   /* ************************************************************************ */
 
-  default Data GetAt(Natural indx) {
-    ExcIfOutOfBound(indx);
+  default Data GetAt(Natural idx) {
+    ExcIfOutOfBound(idx);
     ForwardIterator<Data> iter = FIterator();
-    iter.Next(indx);
+    iter.Next(idx);
     return iter.GetCurrent();
   }
 
@@ -51,7 +51,7 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
   }
 
 
-  default long ExcIfOutOfBound(Natural num) {
+  default public long ExcIfOutOfBound(Natural num) {
     if (num == null) throw new NullPointerException("Natural cant be null!");
     long idx = num.ToLong();
     if (!IsInBound(Natural.Of(idx))) throw new IndexOutOfBoundsException("Index out of bounds: " + idx + "; Size: " + Size() + "!");
@@ -62,8 +62,8 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
       if(sequence == null || Size().ToLong()  != sequence.Size().ToLong()) return false;
       Box<Boolean> is_equal = new Box<>(Boolean.FALSE);
 
-     for(Natural indx = Size();indx.ToLong() > 0;indx.Decrement()){
-          if((GetAt(indx) == null && sequence.GetAt(indx) == null) || (sequence.GetAt(indx) != null && sequence.GetAt(indx).equals(GetAt(indx)))) is_equal.Set(Boolean.TRUE);
+     for(Natural idx = Size();idx.ToLong() > 0;idx.Decrement()){
+          if((GetAt(idx) == null && sequence.GetAt(idx) == null) || (sequence.GetAt(idx) != null && sequence.GetAt(idx).equals(GetAt(idx)))) is_equal.Set(Boolean.TRUE);
           return is_equal.Get();
       }
 

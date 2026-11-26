@@ -20,9 +20,7 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T,Da
 
   public DynCircularVectorBase(){ super(); }
 
-  public DynCircularVectorBase(Natural inicapacity){
-    super(inicapacity);
-  }
+  public DynCircularVectorBase(Natural inicapacity){ super(inicapacity); }
 
   public DynCircularVectorBase(TraversableContainer<?, Data> con){
   super(con);
@@ -62,8 +60,11 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T,Da
 
   @Override
   public void Realloc(Natural newsize){
+  	if (newsize == null) throw new NullPointerException("Natural cant be null");
+
+  	long old_size = size;
     super.Realloc(newsize);
-    size = Math.min(newsize.ToLong(),size);
+    size = Math.min(newsize.ToLong(),old_size);
   }
 
   /* ************************************************************************ */

@@ -14,13 +14,13 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Vector<T,
   /* Override specific member functions from InsertableAtSequence             */
   /* ************************************************************************ */
 
-  default public void InsertAt(Data data,Natural indx) { SetAt(data,indx); }
+  default public void InsertAt(Data data,Natural idx) { SetAt(data,idx); }
 
   /* ************************************************************************ */
   /* Override specific member functions from RemovableAtSequence              */
   /* ************************************************************************ */
 
-  default public Data AtNRemove(Natural indx){ return GetNSetAt(null,indx); }
+  default public Data AtNRemove(Natural idx){ return GetNSetAt(null,idx); }
 
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */

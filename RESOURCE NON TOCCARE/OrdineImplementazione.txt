@@ -3,13 +3,15 @@
 2) interfaces/containers/iterators **X**
 3) interfaces/containers/sequences **X**
 4) classes/containers/sequences (slide 15) **X**
-5) Test su sequences
+5) Test su sequences **X**
+
 6) interfaces/containers/deqs
 7) interfaces/containers/collections
 8) classes/containers/collections/concretecollections/ (VList & LLList)
 9) Test su concretecollections (VList & LLList)
 10) classes/containers/deqs
 11) Test su deqs
+
 12) interfaces/containers/base/ordered
 13) interfaces/containers/sequences/ordered
 14) interfaces/containers/collections/ordered

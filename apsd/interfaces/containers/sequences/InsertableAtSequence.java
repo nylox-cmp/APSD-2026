@@ -14,10 +14,10 @@ public interface InsertableAtSequence<T extends InsertableAtSequence<T,Data>, Da
   /* Specific member functions of InsertableAtSequence                        */
   /* ************************************************************************ */
 
-  public void InsertAt(Data data, Natural indx);
+  public void InsertAt(Data data, Natural idx);
 
   default public void InsertFirst(Data data){ InsertAt(data,Natural.ZERO); }
-  default public void InsertLast(Data data){ InsertAt(data,Size());}
+  default public void InsertLast(Data data){ InsertAt(data,Natural.Of(Size().ToLong() -1));}
 
   /* ************************************************************************ */
   /* Override specific member functions from InsertableContainer              */
