@@ -14,13 +14,23 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Vector<T,
   /* Override specific member functions from InsertableAtSequence             */
   /* ************************************************************************ */
 
-  default public void InsertAt(Data data,Natural idx) { SetAt(data,idx); }
+  default public void InsertAt(Data data,Natural idx) { //TODO AGGIUNGERE SPAZIO DOPO LA INSERT
+    if(idx == null) throw new NullPointerException("Natural cant be null");
+    SetAt(data,idx);
+   }
 
   /* ************************************************************************ */
   /* Override specific member functions from RemovableAtSequence              */
   /* ************************************************************************ */
 
-  default public Data AtNRemove(Natural idx){ return GetNSetAt(null,idx); }
+  default public Data AtNRemove(Natural idx){
+    ExcIfOutOfBound(idx);
+    Data data = GetAt(idx);
+
+    ShiftLeft(idx,Natural.ONE);
+    Reduce(Natural.ONE);
+    return data;
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */
@@ -34,11 +44,14 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Vector<T,
 
   @Override
   default public T SubSequence(Natural from, Natural to) {
+    if(from == null || to == null)throw new NullPointerException("Natural cant be null");
+
     long start = ExcIfOutOfBound(from);
     long end   = ExcIfOutOfBound(to);
     if (start > end) throw new IndexOutOfBoundsException("from (" + start + ") > to (" + end + ")");
 
 	T sub = Empty();
+	sub.Expand(Natural.Of(end - start + 1));
     for (long i = start; i <= end; i++) {
       sub.InsertLast(GetAt(Natural.Of(i)));
     }

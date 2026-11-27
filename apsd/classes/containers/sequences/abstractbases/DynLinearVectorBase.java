@@ -4,7 +4,7 @@ import apsd.classes.utilities.Natural;
 import apsd.interfaces.containers.base.TraversableContainer;
 import apsd.interfaces.containers.sequences.DynVector;
 
-/** Object: Abstract dynamic linear vector base implementation. */ //TODO sistemare il problema della T
+/** Object: Abstract dynamic linear vector base implementation. */
 abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T,Data>, Data> extends LinearVectorBase<T,Data> implements DynVector<T,Data> {
   // Must extend LinearVectorBase.
   // Must implement DynVector.

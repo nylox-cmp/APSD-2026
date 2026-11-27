@@ -15,20 +15,6 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
   /* Specific member functions of Sequence                                    */
   /* ************************************************************************ */
 
-  default Data GetAt(Natural idx) {
-    ExcIfOutOfBound(idx);
-    ForwardIterator<Data> iter = FIterator();
-    iter.Next(idx);
-    return iter.GetCurrent();
-  }
-
-  default public Data GetFirst(){ return GetAt(Natural.ZERO); }
-
-  default public Data GetLast(){
-    if (Size().ToLong() == 0) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
-   return GetAt(Natural.Of(Size().ToLong() -1));
-   }
-
   default public Natural Search(Data data){
     ForwardIterator<Data> iter = FIterator();
     final Box<Natural> count = new Box<>(Natural.ZERO);
@@ -44,21 +30,7 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
     return count.Get();
   }
 
-  default public boolean IsInBound(Natural idx){
-        if(idx == null) throw new NullPointerException("Natural cant be null");
-        if(idx.ToLong() >= Size().ToLong()) return  false;
-        return true;
-  }
-
-
-  default public long ExcIfOutOfBound(Natural num) {
-    if (num == null) throw new NullPointerException("Natural cant be null!");
-    long idx = num.ToLong();
-    if (!IsInBound(Natural.Of(idx))) throw new IndexOutOfBoundsException("Index out of bounds: " + idx + "; Size: " + Size() + "!");
-    return idx;
-  }
-
-  default public boolean IsEqual(Sequence<?,Data> sequence){
+    default public boolean IsEqual(Sequence<?,Data> sequence){
       if(sequence == null || Size().ToLong()  != sequence.Size().ToLong()) return false;
       Box<Boolean> is_equal = new Box<>(Boolean.FALSE);
 
@@ -71,5 +43,40 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
   }
 
   public T SubSequence(Natural from,Natural to);
+
+      /* ************************************************************************ */
+      /* Get Operation                                                            */
+      /* ************************************************************************ */
+
+    default Data GetAt(Natural idx) {
+    ExcIfOutOfBound(idx);
+    ForwardIterator<Data> iter = FIterator();
+    iter.Next(idx);
+    return iter.GetCurrent();
+  }
+
+  default public Data GetFirst(){ return GetAt(Natural.ZERO); }
+
+  default public Data GetLast(){
+    if (Size().ToLong() == 0) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
+   return GetAt(Natural.Of(Size().ToLong() -1));
+   }
+
+      /* ************************************************************************ */
+      /* Index Verification Operation                                             */
+      /* ************************************************************************ */
+
+  default public boolean IsInBound(Natural idx){
+        if(idx == null) throw new NullPointerException("Natural cant be null");
+        if(idx.ToLong() >= Size().ToLong()) return  false;
+        return true;
+  }
+
+  default public long ExcIfOutOfBound(Natural num) {
+    if (num == null) throw new NullPointerException("Natural cant be null!");
+    long idx = num.ToLong();
+    if (!IsInBound(Natural.Of(idx))) throw new IndexOutOfBoundsException("Index out of bounds: " + idx + "; Size: " + Size() + "!");
+    return idx;
+  }
 
 }

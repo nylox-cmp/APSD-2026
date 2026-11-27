@@ -2,8 +2,6 @@ package apsd.interfaces.containers.sequences;
 
 import apsd.classes.utilities.Natural;
 import apsd.interfaces.containers.base.InsertableContainer;
-import apsd.interfaces.containers.iterators.ForwardIterator;
-import apsd.interfaces.traits.Reallocable;
 
 /** Interface: Sequence con supporto all'inserimento di un dato tramite posizione. */
 public interface InsertableAtSequence<T extends InsertableAtSequence<T,Data>, Data> extends InsertableContainer<T,Data>,Sequence<T,Data> {
@@ -17,7 +15,11 @@ public interface InsertableAtSequence<T extends InsertableAtSequence<T,Data>, Da
   public void InsertAt(Data data, Natural idx);
 
   default public void InsertFirst(Data data){ InsertAt(data,Natural.ZERO); }
-  default public void InsertLast(Data data){ InsertAt(data,Natural.Of(Size().ToLong() -1));}
+
+  default public void InsertLast(Data data){
+  if(Size().ToLong() == 0) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
+  InsertAt(data,Natural.Of(Size().ToLong() -1));
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from InsertableContainer              */
@@ -25,7 +27,8 @@ public interface InsertableAtSequence<T extends InsertableAtSequence<T,Data>, Da
 
   @Override
   default public boolean Insert(Data data){ //TODO verificare se sia corretto
-    InsertLast(data);
+    try{ InsertLast(data); }
+    catch (IndexOutOfBoundsException e) { return false; }
     return true;
   }
 
@@ -35,6 +38,8 @@ public interface InsertableAtSequence<T extends InsertableAtSequence<T,Data>, Da
 
   @Override
   default public T SubSequence(Natural from, Natural to) {
+    if(from == null || to == null) throw new NullPointerException("Natural cant be null");
+
     long start = ExcIfOutOfBound(from);
     long end   = ExcIfOutOfBound(to);
     if (start > end) throw new IndexOutOfBoundsException("from (" + start + ") > to (" + end + ")");

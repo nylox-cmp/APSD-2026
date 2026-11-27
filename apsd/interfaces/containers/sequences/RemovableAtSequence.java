@@ -12,7 +12,10 @@ public interface RemovableAtSequence<T extends RemovableAtSequence<T, Data>, Dat
   /* Specific member functions of RemovableAtSequence                         */
   /* ************************************************************************ */
 
-  default public void RemoveAt(Natural idx){ AtNRemove(idx);}
+  default public void RemoveAt(Natural idx){
+  	ExcIfOutOfBound(idx);
+	AtNRemove(idx);
+  }
 
   public Data AtNRemove(Natural idx);
 
@@ -21,7 +24,11 @@ public interface RemovableAtSequence<T extends RemovableAtSequence<T, Data>, Dat
 	  /* ************************************************************************ */
 
   default public void RemoveFirst(){ RemoveAt(Natural.ZERO);}
-  default public void RemoveLast(){ RemoveAt(Size());}
+
+  default public void RemoveLast(){
+  if(Size().ToLong() == 0) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
+  RemoveAt(Natural.Of(Size().ToLong() -1));
+  }
 
   default public Data FirstNRemove(){ return AtNRemove(Natural.ZERO);}
   default public Data LastNRemove(){ return  AtNRemove(Size());}
@@ -36,6 +43,6 @@ public interface RemovableAtSequence<T extends RemovableAtSequence<T, Data>, Dat
 
   	RemoveAt(idx);
   	return true;
-   }
+  }
 
 }

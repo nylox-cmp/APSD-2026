@@ -16,12 +16,18 @@ public interface ForwardIterator<Data> extends Iterator<Data>{
 
   default public void Next(Natural num){
     if(num == null) return;
-    for(;num.ToLong() > 0;num.Decrement()) DataNNext();
+    while(num.ToLong() > 0){
+    DataNNext();
+    num.Decrement();
+    }
   }
 
   default public void Next(long num){
     if(num > 0) return;
-    for(;num > 0;num--) DataNNext();
+    while(num > 0){
+        DataNNext();
+        num--;
+    }
   }
 
   public Data DataNNext();

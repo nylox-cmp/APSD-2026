@@ -20,14 +20,14 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
   default void Grow(){ Grow(Natural.ZERO);}
 
   default void Grow(Natural dim){
-    if(dim == null) throw new NullPointerException("Size cant be null");
-    double new_dim = (dim.ToLong() + Size().ToLong()) * GROW_FACTOR;
-    Realloc(Natural.Of((long) new_dim));
+    if(dim == null) throw new NullPointerException("Natural cant be null");
+    double new_cap = (dim.ToLong() + Size().ToLong()) * GROW_FACTOR;
+    Realloc(Natural.Of((long) new_cap));
   }
 
   default void Shrink(){
-    double new_dim = Size().ToLong() / SHRINK_FACTOR;
-    Realloc(Natural.Of((long) new_dim));
+    double new_cap = Size().ToLong() / SHRINK_FACTOR;
+    Realloc(Natural.Of((long) new_cap));
   }
 
 
