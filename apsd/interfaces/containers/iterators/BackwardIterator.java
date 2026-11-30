@@ -18,6 +18,7 @@ public interface BackwardIterator<Data> extends Iterator<Data>{
 
   default public void Prev(Natural num){
     if(num == null) return;
+
     while(num.ToLong() > 0){
         DataNPrev();
         num.Decrement();
@@ -26,6 +27,7 @@ public interface BackwardIterator<Data> extends Iterator<Data>{
 
   default public void Prev(long num){
       if(num < 0) return;
+
       while(num > 0){
           DataNPrev();
           num--;
@@ -36,9 +38,7 @@ public interface BackwardIterator<Data> extends Iterator<Data>{
 
   default boolean ForEachForward(Predicate<Data> func) {
       if (func != null) {
-          while (IsValid()) {
-              if (func.Apply(DataNPrev()))  return true;
-          }
+          while (IsValid()) { if (func.Apply(DataNPrev()))  return true; }
       }
       return false;
     }

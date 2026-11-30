@@ -2,7 +2,9 @@ package apsd.interfaces.containers.collections;
 
 // import apsd.interfaces.containers.base.TraversableContainer;
 
-public interface Set<T, Data> {
+import apsd.interfaces.containers.base.TraversableContainer;
+
+public interface Set<T extends Set<T,Data>, Data> extends Collection<T,Data> {
   // Must extend Collection.
   // T must have a recursive bound.
 
@@ -10,18 +12,31 @@ public interface Set<T, Data> {
   /* Specific member functions of Set                                         */
   /* ************************************************************************ */
 
-  // IsEqual
+  default public boolean IsEqual(Set<?,Data> set){
+  	if(set == null || set.Size().ToLong() != Size().ToLong()) return false;
+  	return !TraverseForward( cur_dat -> !Exists(cur_dat));
+  }
+
 
   /* ************************************************************************ */
   /* Override specific member functions from TraversableContainer             */
   /* ************************************************************************ */
 
-  // IsEqual
+  @Override
+  default public boolean IsEqual(TraversableContainer<?,Data> cont){
+  	if(cont == null || cont.Size().ToLong() != Size().ToLong()) return false;
+  	return TraverseForward( cur_dat -> !cont.TraverseForward( cont_dat -> (cur_dat == null && cont_dat == null) || (cur_dat != null && cur_dat.equals(cont_dat))) );
+  }
+
 
   /* ************************************************************************ */
   /* Override specific member functions from Collection                       */
   /* ************************************************************************ */
 
-  // Intersection
+  @Override
+  default public void Intersection(Collection<?,Data> collection){
+	if(collection == null) return;
+
+  }
 
 }

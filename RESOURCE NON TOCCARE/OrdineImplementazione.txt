@@ -5,10 +5,11 @@
 4) classes/containers/sequences (slide 15) **X**
 5) Test su sequences **X**
 
-6) interfaces/containers/deqs
+6) interfaces/containers/deqs **X**
 7) interfaces/containers/collections
 8) classes/containers/collections/concretecollections/ (VList & LLList)
 9) Test su concretecollections (VList & LLList)
+
 10) classes/containers/deqs
 11) Test su deqs
 

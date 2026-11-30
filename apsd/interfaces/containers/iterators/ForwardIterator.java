@@ -16,6 +16,7 @@ public interface ForwardIterator<Data> extends Iterator<Data>{
 
   default public void Next(Natural num){
     if(num == null) return;
+
     while(num.ToLong() > 0){
     DataNNext();
     num.Decrement();
@@ -24,6 +25,7 @@ public interface ForwardIterator<Data> extends Iterator<Data>{
 
   default public void Next(long num){
     if(num > 0) return;
+
     while(num > 0){
         DataNNext();
         num--;
@@ -32,11 +34,9 @@ public interface ForwardIterator<Data> extends Iterator<Data>{
 
   public Data DataNNext();
 
-  default boolean ForEachForward(Predicate<Data> func) {
+  default boolean ForEachForward(Predicate<Data> func) { //TODO controllare sei sia giusto che io ritorni questo
     if (func != null) {
-       while (IsValid()) {
-        if (func.Apply(DataNNext()))  return true;
-       }
+       while (IsValid()) { if (func.Apply(DataNNext()))  return true; }
      }
     return false;
   }

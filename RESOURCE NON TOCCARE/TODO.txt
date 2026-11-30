@@ -1,3 +1,6 @@
+1.controllare se la insert in InsertableSequence restituisca true se solo se funzioni l'insertLast
+2.Inserire un controllo se qualche predicato func ricevuto in input sia null
+3.Eliminare tutte le T dalle classi ricevute in input e mettere dei jolly ?
 4. cercare l'altra box boolena per verificare se abbia senzo il return del predicato **X** (fai un check per vede se lo abbia fatto bene)
 
 Commando Per Cancellare i .class

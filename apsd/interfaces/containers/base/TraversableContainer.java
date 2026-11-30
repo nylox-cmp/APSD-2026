@@ -1,13 +1,9 @@
 package apsd.interfaces.containers.base;
 
-// import apsd.classes.utilities.MutableNatural;
-// import apsd.classes.utilities.Natural;
-
 import apsd.classes.utilities.Box;
 import apsd.classes.utilities.Natural;
 import apsd.interfaces.traits.Accumulator;
 import apsd.interfaces.traits.Predicate;
-import org.hamcrest.core.IsEqual;
 
 /** Interface: MembershipContainer con supporto all'attraversamento. */
 public interface TraversableContainer<T extends TraversableContainer<T, Data>, Data> extends MembershipContainer<T,Data> {
@@ -50,7 +46,7 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
     }
 
     default public boolean IsEqual(TraversableContainer<?,Data> cont){
-        if(Size().ToLong() == cont.Size().ToLong()) return false;
+        if(cont == null || cont.Size().ToLong() != Size().ToLong()) return false;
 
         return TraverseForward(cur_dat -> {
            return (this.Multiplicity(cur_dat).ToLong() == cont.Multiplicity(cur_dat).ToLong());

@@ -26,7 +26,7 @@ public interface InsertableAtSequence<T extends InsertableAtSequence<T,Data>, Da
   /* ************************************************************************ */
 
   @Override
-  default public boolean Insert(Data data){ //TODO verificare se sia corretto
+  default public boolean Insert(Data data){
     try{ InsertLast(data); }
     catch (IndexOutOfBoundsException e) { return false; }
     return true;

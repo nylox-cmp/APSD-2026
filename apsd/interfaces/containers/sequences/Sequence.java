@@ -30,11 +30,11 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
     return count.Get();
   }
 
-    default public boolean IsEqual(Sequence<?,Data> sequence){
+    default public boolean IsEqual(Sequence<?,Data> sequence){  //TODO testare
       if(sequence == null || Size().ToLong()  != sequence.Size().ToLong()) return false;
       Box<Boolean> is_equal = new Box<>(Boolean.FALSE);
 
-     for(Natural idx = Size();idx.ToLong() > 0;idx.Decrement()){
+     for(Natural idx = Size();idx.ToLong() > 0;idx.Decrement()){ //STESSA CONDIZIONE DI MULTIPLICITY
           if((GetAt(idx) == null && sequence.GetAt(idx) == null) || (sequence.GetAt(idx) != null && sequence.GetAt(idx).equals(GetAt(idx)))) is_equal.Set(Boolean.TRUE);
           return is_equal.Get();
       }
