@@ -26,10 +26,8 @@ public interface Queue<T extends  Queue<T,Data>,Data> extends ClearableContainer
   /* Override specific member functions from ClearableContainer               */
   /* ************************************************************************ */
 
-  default public void Clear(){ //TODO dovrei dimunire la Size qui dentro?
-  	while(Size().ToLong() == 0){
-		Dequeue();
-	}
+  default public void Clear(){
+  	while(IsEmpty()) Dequeue();
   }
 
   /* ************************************************************************ */

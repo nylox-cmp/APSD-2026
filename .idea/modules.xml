@@ -2,6 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/AI/AI.iml" filepath="$PROJECT_DIR$/AI/AI.iml" />
       <module fileurl="file://$PROJECT_DIR$/APSD 2026⁄2027.iml" filepath="$PROJECT_DIR$/APSD 2026⁄2027.iml" />
     </modules>
   </component>

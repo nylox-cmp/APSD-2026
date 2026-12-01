@@ -61,7 +61,6 @@ public interface Collection<T extends Collection<T,Data>, Data> extends Clearabl
   }
 
   default public void Intersection(Collection<?,Data> collection){
-   	if(collection == null) return;
 	ForwardIterator<Data> col_iter = collection.FIterator();
 	while(col_iter.IsValid()){
 		final Data data = col_iter.DataNNext();

@@ -2,7 +2,6 @@ package apsd.interfaces.containers.sequences;
 
 import apsd.classes.utilities.Natural;
 import apsd.interfaces.containers.base.ReallocableContainer;
-import org.hamcrest.core.Is;
 
 public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence<T, Data>,ReallocableContainer<T> {
   // Must extend ReallocableContainer and MutableSequence.
