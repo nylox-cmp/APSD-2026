@@ -26,7 +26,7 @@ public interface MutableSequence<T extends  MutableSequence<T, Data>, Data> exte
   }
 
   default public void SetLast(Data data){
-  	if(Size().ToLong() == 0) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
+  	if(IsEmpty()) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
   	SetAt(data,Natural.Of(Size().ToLong() - 1));
   }
 

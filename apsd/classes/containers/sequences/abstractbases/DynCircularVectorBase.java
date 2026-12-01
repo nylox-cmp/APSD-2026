@@ -88,7 +88,7 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T,Da
 
 	size = new_size;
 	Shrink();
-	start = start % Capacity().ToLong();
+	start = Capacity().ToLong() == 0 ? 0 : start % Capacity().ToLong();
   }
 
 }

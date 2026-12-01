@@ -17,7 +17,7 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
     public boolean TraverseForward(Predicate<Data> predicate);
     public boolean TraverseBackward(Predicate<Data> predicate);
 
-    default <Acc> Acc FoldForward(Accumulator<Data,Acc> func, Acc ini) {
+    default public <Acc> Acc FoldForward(Accumulator<Data,Acc> func, Acc ini) {
         final Box<Acc> acc = new Box<>(ini);
         if (func != null)
             TraverseForward(cur_dat -> {
@@ -27,7 +27,7 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
         return acc.Get();
     }
 
-    default <Acc> Acc FoldBackward(Accumulator<Data,Acc> func,Acc ini){
+    default public  <Acc> Acc FoldBackward(Accumulator<Data,Acc> func,Acc ini){
         final Box<Acc> acc = new Box<>(ini);
         if(func != null)
             TraverseBackward(cur_dat -> {
@@ -47,12 +47,13 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
 
     default public boolean IsEqual(TraversableContainer<?,Data> cont){
         if(cont == null || cont.Size().ToLong() != Size().ToLong()) return false;
+        final Box<Boolean> is_equal = new Box<>(true);
 
         return TraverseForward(cur_dat -> {
-           return (this.Multiplicity(cur_dat).ToLong() == cont.Multiplicity(cur_dat).ToLong());
+           if(this.Multiplicity(cur_dat).ToLong() == cont.Multiplicity(cur_dat).ToLong()) is_equal.Set(true);
+           return false;
         });
     }
-
 
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */

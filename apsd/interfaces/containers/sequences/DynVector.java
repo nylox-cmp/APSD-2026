@@ -16,6 +16,10 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Vector<T,
 
   default public void InsertAt(Data data,Natural idx) { //TODO AGGIUNGERE SPAZIO DOPO LA INSERT
     if(idx == null) throw new NullPointerException("Natural cant be null");
+    if(idx.ToLong() > Size().ToLong()) throw new IndexOutOfBoundsException("Index out of bounds: " + idx + "; Size: " + Size() + "!");
+
+    Expand(Natural.ONE);
+    ShiftRight(idx,Natural.ONE);
     SetAt(data,idx);
    }
 

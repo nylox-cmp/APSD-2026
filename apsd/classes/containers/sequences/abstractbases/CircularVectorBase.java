@@ -42,11 +42,12 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T,Data>, D
 
     Data[] old_arr = arr;
     long old_start = start;
+    long old_capacity = Capacity().ToLong();
     long min_size = Math.min(Size().ToLong(), newsize.ToLong());
 
     ArrayAlloc(newsize);
     for(long i = 0; i < min_size; i++)
-      arr[(int) i] = old_arr[(int) ((old_start + i) % Capacity().ToLong())];
+      arr[(int) i] = old_arr[(int) ((old_start + i) % old_capacity)];
   }
 
   /* ************************************************************************ */
@@ -72,15 +73,41 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T,Data>, D
   /* ************************************************************************ */
 
   @Override
-  public void ShiftLeft(Natural begin,Natural end,Natural num){
-    if(begin.ToLong() == start && end.ToLong() == Size().ToLong()) start = begin.ToLong() + start;
-    else super.ShiftLeft(Natural.Of(GetIdx(begin)),Natural.Of(GetIdx(end)),num);
+  public void ShiftLeft(Natural pos, Natural num) {
+    if (pos == null || num == null)
+      throw new NullPointerException("Natural cant be null");
+
+    long size = Size().ToLong();
+    long idx = pos.ToLong();
+
+    if (idx >= size)throw new IndexOutOfBoundsException();
+
+    long begin = idx > num.ToLong() ? idx - num.ToLong() : 0;
+    long end = num.ToLong() < size ? size - num.ToLong() : 0;
+
+    for (long i = begin; i < end;i++) {
+      SetAt(GetAt(Natural.Of(i + num.ToLong())),Natural.Of(i));
+    }
+
+    for (long i = size - Math.min(num.ToLong(), size); i < size; i++) {
+      SetAt(null, Natural.Of(i));
+    }
   }
 
   @Override
-  public void ShiftRight(Natural begin,Natural end,Natural num){
-    if(begin.ToLong() == start && end.ToLong() == Size().ToLong()) start = begin.ToLong() + start;
-    else super.ShiftRight(Natural.Of(GetIdx(begin)),Natural.Of(GetIdx(end)),num);
+  public void ShiftRight(Natural pos,Natural num){
+    if(pos == null || num == null) throw new  NullPointerException("Natural cant be null");
+
+    long idx = pos.ToLong();
+    long len = num.ToLong();
+    long size = Size().ToLong();
+    if(len < size - idx) len = size;
+
+    if(idx < size - idx){
+      start = (arr.length + start - len) % arr.length;
+      super.ShiftRight(Natural.Of(len),Natural.Of(idx + len),Natural.Of(len));
+    }
+    else super.ShiftRight(pos, num);
   }
 
 }

@@ -21,8 +21,8 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
     final Box<Boolean> founded = new Box<>(Boolean.FALSE);
 
     iter.ForEachForward(cur_dat -> {
-        count.Get().Increment();
         if((cur_dat == null && data == null) || (cur_dat != null && cur_dat.equals(data)))  founded.Set(Boolean.TRUE);
+        else count.Set(count.Get().Increment());
         return founded.Get();
     });
 
@@ -30,16 +30,15 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
     return count.Get();
   }
 
-    default public boolean IsEqual(Sequence<?,Data> sequence){  //TODO testare
+    default public boolean IsEqual(Sequence<?,Data> sequence){
       if(sequence == null || Size().ToLong()  != sequence.Size().ToLong()) return false;
-      Box<Boolean> is_equal = new Box<>(Boolean.FALSE);
+      boolean is_equal = true;
 
-     for(Natural idx = Size();idx.ToLong() > 0;idx.Decrement()){ //STESSA CONDIZIONE DI MULTIPLICITY
-          if((GetAt(idx) == null && sequence.GetAt(idx) == null) || (sequence.GetAt(idx) != null && sequence.GetAt(idx).equals(GetAt(idx)))) is_equal.Set(Boolean.TRUE);
-          return is_equal.Get();
+      for(long i = 0;i < Size().ToLong(); i++){
+          if(sequence.GetAt(Natural.Of(i)) != sequence.GetAt(Natural.Of(i))) is_equal = false;
       }
 
-     return is_equal.Get();
+     return is_equal;
   }
 
   public T SubSequence(Natural from,Natural to);
@@ -58,7 +57,7 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
   default public Data GetFirst(){ return GetAt(Natural.ZERO); }
 
   default public Data GetLast(){
-    if (Size().ToLong() == 0) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
+    if (IsEmpty()) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
    return GetAt(Natural.Of(Size().ToLong() -1));
    }
 

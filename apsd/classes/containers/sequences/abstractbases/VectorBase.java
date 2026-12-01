@@ -1,5 +1,6 @@
 package apsd.classes.containers.sequences.abstractbases;
 
+import apsd.classes.utilities.Box;
 import apsd.classes.utilities.Natural;
 import apsd.interfaces.containers.base.TraversableContainer;
 import apsd.interfaces.containers.iterators.MutableBackwardIterator;
@@ -28,11 +29,11 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
   public VectorBase(TraversableContainer<?, Data> con){
     if(con == null) throw new NullPointerException("Natural cant be null");
     ArrayAlloc(con.Size());
-    final Natural count = Natural.ZERO;
+    final Box<Natural> count = new Box<>(Natural.ZERO);
 
     con.TraverseForward( cur_dat -> {
-      arr[(int) count.ToLong()] = cur_dat;
-      count.Increment();
+      arr[(int) count.Get().ToLong()] = cur_dat;
+      count.Set(count.Get().Increment());
       return false;
     });
   }

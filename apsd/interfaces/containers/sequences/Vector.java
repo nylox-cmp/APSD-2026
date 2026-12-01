@@ -15,13 +15,13 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
   	if(begin == null || end == null || num == null) throw new NullPointerException("Natural cant be null");
   	ExcIfOutOfBound(begin);
   	ExcIfOutOfBound(end);
-  	if (begin.ToLong() > end.ToLong()) throw new IndexOutOfBoundsException("begin must not be greater than end");
+  	//if (begin.ToLong() > end.ToLong()) throw new IndexOutOfBoundsException("begin must not be greater than end");
 
 	long rd = begin.ToLong();
 	long wr = begin.ToLong() - num.ToLong();
 
 	while(rd <= end.ToLong()){
-		if(wr > 0) SetAt(GetAt(Natural.Of(rd)),Natural.Of(wr));
+		if(wr >= 0) SetAt(GetAt(Natural.Of(rd)),Natural.Of(wr));
 		rd++;
 		wr++;
 	}
@@ -30,7 +30,8 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
 		wr++;
 	}
   }
-
+  // CircularVec : start = 3 , size = 10 , arr = [0,1,2,3,4,5,6,7,8,9,10] expected = [0,1,2,3,null,4,5,6,8,9,10]
+  // Input : begin = ( 1 (idx) + 3 (start) ) % 10 = 4 , end = ( 3 (idx) + 3 (start) ) %  10 = 6 , num = 1
   default public void ShiftRight(Natural begin,Natural end,Natural num){
     if(begin == null || end == null || num == null) throw new NullPointerException("Natural cant be null");
   	ExcIfOutOfBound(begin);

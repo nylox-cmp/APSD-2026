@@ -21,7 +21,7 @@ public interface BackwardIterator<Data> extends Iterator<Data>{
 
     while(num.ToLong() > 0){
         DataNPrev();
-        num.Decrement();
+        num = num.Decrement();
     }
   }
 

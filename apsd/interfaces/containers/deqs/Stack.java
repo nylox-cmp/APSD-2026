@@ -38,7 +38,7 @@ public interface Stack<T extends  Stack<T,Data>, Data> extends ClearableContaine
   /* Override specific member functions from ClearableContainer               */
   /* ************************************************************************ */
 
-  default public void Clear(){ //TODO dovrei dimunire la Size qui dentro?
+  default public void Clear(){
 	  while(Size().ToLong() != 0){ Pop(); }
   }
 

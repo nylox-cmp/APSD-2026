@@ -33,7 +33,7 @@ public class Main {
     run("17 Queue.Clear", Main::testQueueClear);
   }
 
-  private static l run(String name, TestCase test) {
+  private static void run(String name, TestCase test) {
     try {
       System.out.println(name + " -> " + test.run());
     } catch (Throwable error) {
@@ -101,12 +101,16 @@ public class Main {
   }
 
   private static String testInsertLast() {
-    DynVector<Integer> vector = new DynVector<>(Natural.Of(2));
+    DynVector<Integer> vector = dynamicVector(10, 20, 30);
+    vector.InsertLast(40);
+    String nonEmptyResult = "non-empty size=" + vector.Size() + ", values=" + values(vector);
+
+    DynVector<Integer> empty = new DynVector<>(Natural.Of(2));
     try {
-      vector.InsertLast(5);
-      return "size=" + vector.Size();
+      empty.InsertLast(40);
+      return nonEmptyResult + "; empty size=" + empty.Size();
     } catch (RuntimeException error) {
-      return "empty insertion threw " + error.getClass().getSimpleName();
+      return nonEmptyResult + "; empty insertion threw " + error.getClass().getSimpleName();
     }
   }
 

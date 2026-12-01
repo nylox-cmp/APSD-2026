@@ -26,10 +26,11 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
   }
 
   default void Shrink(){
-    double new_cap = Size().ToLong() / SHRINK_FACTOR;
+    double new_cap = Capacity().ToLong() / SHRINK_FACTOR;
+    //TODO verificare se il seugnete codice :  sia corretto
+    // new_cap = Math.max(Size().ToLong(),new_cap);
     Realloc(Natural.Of((long) new_cap));
   }
-
 
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */

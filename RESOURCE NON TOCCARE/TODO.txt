@@ -2,6 +2,8 @@
 2.Inserire un controllo se qualche predicato func ricevuto in input sia null
 3.Eliminare tutte le T dalle classi ricevute in input e mettere dei jolly ?
 4. cercare l'altra box boolena per verificare se abbia senzo il return del predicato **X** (fai un check per vede se lo abbia fatto bene)
+5.chiedere al prof cosa cambino dall'implementazione intersection di set e collection un miglioramento di prestazioni?
+6. Size - 1 da problemi nelle classi non dinamiche
 
 Commando Per Cancellare i .class
 
