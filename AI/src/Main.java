@@ -1,6 +1,8 @@
 import apsd.classes.containers.sequences.DynCircularVector;
 import apsd.classes.containers.sequences.DynVector;
 import apsd.classes.containers.sequences.Vector;
+import apsd.classes.containers.collections.concretecollections.LLList;
+import apsd.classes.containers.collections.concretecollections.VList;
 import apsd.classes.utilities.Natural;
 import apsd.interfaces.containers.base.RemovableContainer;
 import apsd.interfaces.containers.base.TraversableContainer;
@@ -31,6 +33,11 @@ public class Main {
     run("15 LastNRemove", Main::testLastNRemove);
     run("16 AllRemoved/SomeRemoved", Main::testRemovedTraversal);
     run("17 Queue.Clear", Main::testQueueClear);
+    run("18 VList.InsertLast", Main::testVListInsertLast);
+    run("19 LLList.InsertLast after Insert", Main::testLLListInsertLastAfterInsert);
+    run("20 LLList.InsertAt at index zero", Main::testLLListInsertAtZero);
+    run("21 LLList FoldForward after end inserts", Main::testLLListFoldAfterEndInserts);
+    run("22 VList FoldForward after RemoveLast", Main::testVListFoldAfterRemoveLast);
   }
 
   private static void run(String name, TestCase test) {
@@ -112,6 +119,77 @@ public class Main {
     } catch (RuntimeException error) {
       return nonEmptyResult + "; empty insertion threw " + error.getClass().getSimpleName();
     }
+  }
+
+  private static String testVListInsertLast() {
+    VList<Long> list = new VList<>();
+    list.Insert(0L);
+    list.InsertLast(4L);
+    return "size=" + list.Size() + ", first=" + list.GetFirst() + ", last=" + list.GetLast()
+        + " (expected size=2, first=0, last=4)";
+  }
+
+  private static String testLLListInsertLastAfterInsert() {
+    LLList<Integer> list = new LLList<>();
+    list.Insert(11);
+    try {
+      list.InsertLast(4);
+      return "last=" + list.GetLast() + " (expected 4)";
+    } catch (RuntimeException error) {
+      return "InsertLast after Insert threw " + error.getClass().getSimpleName();
+    }
+  }
+
+  private static String testLLListInsertAtZero() {
+    LLList<Integer> list = new LLList<>();
+    list.InsertLast(10);
+    list.InsertLast(20);
+    list.InsertAt(99, Natural.ZERO);
+    List<Integer> result = new ArrayList<>();
+    var iterator = list.FIterator();
+    for (long i = 0; i < list.Size().ToLong(); i++) result.add(iterator.DataNNext());
+    return "first=" + list.GetFirst() + ", values=" + result + " (expected [99, 10, 20])";
+  }
+
+  private static String testLLListFoldAfterEndInserts() {
+    LLList<Long> list = new LLList<>();
+    list.Insert(0L);
+    list.InsertLast(4L);
+    list.InsertFirst(5L);
+    list.InsertLast(9L);
+    list.InsertFirst(2L);
+    list.InsertFirst(1L);
+    list.Insert(0L);
+    list.Insert(5L);
+    list.InsertLast(1L);
+    list.SetFirst(2L);
+    list.SetLast(6L);
+    list.SetAt(3L, Natural.Of(4));
+    long sum = list.FoldForward((value, acc) -> value + acc, 0L);
+    return "size=" + list.Size() + ", FoldForward=" + sum + " (expected size=9, sum=32)";
+  }
+
+  private static String testVListFoldAfterRemoveLast() {
+    VList<Long> list = new VList<>();
+    list.Insert(0L);
+    list.InsertLast(4L);
+    list.InsertFirst(5L);
+    list.InsertLast(9L);
+    list.InsertFirst(2L);
+    list.InsertFirst(1L);
+    list.Insert(0L);
+    list.Insert(5L);
+    list.InsertLast(1L);
+    list.SetFirst(2L);
+    list.SetLast(6L);
+    list.SetAt(3L, Natural.Of(4));
+    long beforeRemoval = list.FoldForward((value, acc) -> value + acc, 0L);
+    list.RemoveFirst();
+    long afterRemoveFirst = list.FoldForward((value, acc) -> value + acc, 0L);
+    list.RemoveLast();
+    long afterRemoveLast = list.FoldForward((value, acc) -> value + acc, 0L);
+    return "sum before removals=" + beforeRemoval + ", after RemoveFirst=" + afterRemoveFirst
+        + ", after RemoveLast=" + afterRemoveLast + " (expected 32, 30, 24)";
   }
 
   private static String testShiftLeft() {

@@ -6,18 +6,19 @@
 5) Test su sequences **X**
 
 6) interfaces/containers/deqs **X**
-7) interfaces/containers/collections
-8) classes/containers/collections/concretecollections/ (VList & LLList)
-9) Test su concretecollections (VList & LLList)
+7) interfaces/containers/collections **X**
+8) classes/containers/collections/concretecollections/ (VList & LLList) **X**
+9) Test su concretecollections (VList & LLList) **@**
 
-10) classes/containers/deqs
-11) Test su deqs
+10) classes/containers/deqs **X**
+11) Test su deqs **@**
 
 12) interfaces/containers/base/ordered
 13) interfaces/containers/sequences/ordered
 14) interfaces/containers/collections/ordered
 15) classes/containers/collections/concretecollections/ (VSortedChain & LLSortedChain)
 16) Test su concretecollections (VSortedChain & LLSortedChain)
+
 15) classes/containers/collections/abstractcollections/
 16) Test su abstractcollections
 

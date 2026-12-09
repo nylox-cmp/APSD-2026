@@ -27,7 +27,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
    }
 
   public VectorBase(TraversableContainer<?, Data> con){
-    if(con == null) throw new NullPointerException("Natural cant be null");
+    if(con == null) return;
     ArrayAlloc(con.Size());
     final Box<Natural> count = new Box<>(Natural.ZERO);
 
@@ -80,34 +80,28 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
 
       @Override
       public Data DataNNext() {
-      if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
-      Data data =  GetAt(Natural.Of(cur));
-      cur++;
-      return data;
-      }
-
-      @Override
-      public void Next(){
         if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
+        Data data =  GetAt(Natural.Of(cur));
         cur++;
+        return data;
       }
 
       @Override
       public boolean IsValid() {
-        return (cur >= 0) && cur < Size().ToLong();
+        return cur >= 0 && IsInBound(Natural.Of(cur));
       }
 
       @Override
       public void SetCurrent(Data data) {
-      if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
-      SetAt(data,Natural.Of(cur));
+        if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
+        SetAt(data,Natural.Of(cur));
       }
 
       @Override
       public Data GetCurrent() {
-      if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
-      return GetAt(Natural.Of(cur));
-       }
+        if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
+        return GetAt(Natural.Of(cur));
+      }
 
       @Override
       public void Reset() { cur = 0L; }
@@ -128,27 +122,20 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
       }
 
       @Override
-      public void Prev(){
-        if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
-        cur--;
-      }
-
-
-      @Override
       public void SetCurrent(Data data) {
-      if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
-      SetAt(data,Natural.Of(cur));
+        if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
+        SetAt(data,Natural.Of(cur));
       }
 
       @Override
       public Data GetCurrent() {
-      if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
-      return GetAt(Natural.Of(cur));
+        if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
+        return GetAt(Natural.Of(cur));
       }
 
       @Override
       public boolean IsValid() {
-        return (cur >= 0) && cur < Size().ToLong();
+        return cur >= 0 && IsInBound(Natural.Of(cur));
       }
 
       @Override

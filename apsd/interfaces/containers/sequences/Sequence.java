@@ -57,7 +57,7 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
   default public Data GetFirst(){ return GetAt(Natural.ZERO); }
 
   default public Data GetLast(){
-    if (IsEmpty()) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
+   if (IsEmpty()) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
    return GetAt(Natural.Of(Size().ToLong() -1));
    }
 

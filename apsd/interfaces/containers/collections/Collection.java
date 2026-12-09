@@ -24,56 +24,60 @@ public interface Collection<T extends Collection<T,Data>, Data> extends Clearabl
 
   default public void RemoveOccurrences(Data data){
 	if(data == null) return;
-	Filter(cur_dat -> data.equals(cur_dat));
+	Filter(cur_dat -> !((data == null && cur_dat == null) || (data != null && data.equals(cur_dat))) );
   }
 
-  default public boolean Filter(Predicate<Data> fun) {
+  default public boolean Filter(Predicate<Data> func) {
+     if (func != null) return false;
      Natural old_size = Size();
-     if (fun != null) {
+
      ForwardIterator<Data> iter = FIterator();
      while (iter.IsValid()) {
-	      Data data = iter.GetCurrent();
- 	      if (fun.Apply(data)) iter.Next();
-  	      else {
-          	Remove(data);
-          	iter.Reset();
-         }
-       }
+       Data data = iter.GetCurrent();
+ 	   if (func.Apply(data)) iter.Next();
+  	   else {
+          Remove(data);
+          iter.Reset();
+        }
      }
+
     return !Size().equals(old_size);
   }
 
   default public void Union(Collection<?,Data> collection){
   	if(collection == null) return;
+
 	collection.TraverseForward( cur_dat ->{
 		Insert(cur_dat);
-		return true;
+		return false;
 	});
   }
 
   default public void Difference(Collection<?,Data> collection){
   	if(collection == null) return;
+
 	ForwardIterator<Data> col_iter = collection.FIterator();
 	while(col_iter.IsValid()){
 		final Data data = col_iter.DataNNext();
-		Filter(cur_dat ->{ return cur_dat != null && cur_dat.equals(data);});
+		Filter(cur_dat -> !((cur_dat == null && data == null) || (cur_dat != null && cur_dat.equals(data))) );
 	}
   }
 
   default public void Intersection(Collection<?,Data> collection){
+  	if(collection == null) return;
+
 	ForwardIterator<Data> col_iter = collection.FIterator();
 	while(col_iter.IsValid()){
 		final Data data = col_iter.DataNNext();
-		Filter(cur_dat ->{ return cur_dat != null && !cur_dat.equals(data);});
+		collection.RemoveOccurrences(data);
 	}
   }
-
 
   /* ************************************************************************ */
   /* Override specific member functions from ClearableContainer               */
   /* ************************************************************************ */
 
-  default public void Clear(){ //TODO vedere se possa fare di meglio
+  default public void Clear(){
 	ForwardIterator<Data> iter = FIterator();
 	while(iter.IsValid()) Remove(iter.DataNNext());
   }

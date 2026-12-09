@@ -27,7 +27,7 @@ public interface Queue<T extends  Queue<T,Data>,Data> extends ClearableContainer
   /* ************************************************************************ */
 
   default public void Clear(){
-  	while(IsEmpty()) Dequeue();
+  	while(!IsEmpty()) Dequeue();
   }
 
   /* ************************************************************************ */

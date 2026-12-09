@@ -14,7 +14,7 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Vector<T,
   /* Override specific member functions from InsertableAtSequence             */
   /* ************************************************************************ */
 
-  default public void InsertAt(Data data,Natural idx) { //TODO AGGIUNGERE SPAZIO DOPO LA INSERT
+  default public void InsertAt(Data data,Natural idx) {
     if(idx == null) throw new NullPointerException("Natural cant be null");
     if(idx.ToLong() > Size().ToLong()) throw new IndexOutOfBoundsException("Index out of bounds: " + idx + "; Size: " + Size() + "!");
 
@@ -31,7 +31,8 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Vector<T,
     ExcIfOutOfBound(idx);
     Data data = GetAt(idx);
 
-    ShiftLeft(idx,Natural.ONE);
+
+    if(IsInBound(Natural.Of(idx.ToLong() + 1))) ShiftLeft(Natural.Of(idx.ToLong() + 1),Natural.ONE);
     Reduce(Natural.ONE);
     return data;
   }
@@ -56,7 +57,7 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Vector<T,
 
 	T sub = Empty();
 	sub.Expand(Natural.Of(end - start + 1));
-    for (long i = start; i <= end; i++) {
+    for(long i = start; i <= end; i++) {
       sub.InsertLast(GetAt(Natural.Of(i)));
     }
     return sub;

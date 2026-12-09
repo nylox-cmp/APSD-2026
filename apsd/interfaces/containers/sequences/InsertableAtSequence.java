@@ -17,8 +17,7 @@ public interface InsertableAtSequence<T extends InsertableAtSequence<T,Data>, Da
   default public void InsertFirst(Data data){ InsertAt(data,Natural.ZERO); }
 
   default public void InsertLast(Data data){
-  if(IsEmpty()) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
-  InsertAt(data,Natural.Of(Size().ToLong() -1));
+    InsertAt(data,Size());
   }
 
   /* ************************************************************************ */

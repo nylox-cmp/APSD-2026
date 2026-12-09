@@ -15,7 +15,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
   	if(begin == null || end == null || num == null) throw new NullPointerException("Natural cant be null");
   	ExcIfOutOfBound(begin);
   	ExcIfOutOfBound(end);
-  	//if (begin.ToLong() > end.ToLong()) throw new IndexOutOfBoundsException("begin must not be greater than end");
+  	if (begin.ToLong() > end.ToLong()) throw new IndexOutOfBoundsException("begin must not be greater than end");
 
 	long rd = begin.ToLong();
 	long wr = begin.ToLong() - num.ToLong();
@@ -30,8 +30,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
 		wr++;
 	}
   }
-  // CircularVec : start = 3 , size = 10 , arr = [0,1,2,3,4,5,6,7,8,9,10] expected = [0,1,2,3,null,4,5,6,8,9,10]
-  // Input : begin = ( 1 (idx) + 3 (start) ) % 10 = 4 , end = ( 3 (idx) + 3 (start) ) %  10 = 6 , num = 1
+
   default public void ShiftRight(Natural begin,Natural end,Natural num){
     if(begin == null || end == null || num == null) throw new NullPointerException("Natural cant be null");
   	ExcIfOutOfBound(begin);
@@ -57,8 +56,15 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
 	  /* Shift Operation Variant                                                  */
 	  /* ************************************************************************ */
 
-  default public void ShiftLeft(Natural position,Natural num){ ShiftLeft(position,Natural.Of(Size().ToLong() - 1),num);}
-  default public void ShiftRight(Natural position,Natural num){ ShiftRight(position,Natural.Of(Size().ToLong() - 1),num);}
+  default public void ShiftLeft(Natural position,Natural num){
+    if(IsEmpty()) return;
+    ShiftLeft(position,Natural.Of(Size().ToLong() - 1),num);
+  }
+
+  default public void ShiftRight(Natural position,Natural num){
+    if(IsEmpty()) return;
+    ShiftRight(position,Natural.Of(Size().ToLong() - 1),num);
+  }
 
   default public void ShiftLeft(Natural pos)  { ShiftLeft(pos, Natural.ONE); }
   default public void ShiftRight(Natural pos) { ShiftRight(pos, Natural.ONE); }
