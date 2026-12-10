@@ -2,7 +2,6 @@ package apsd.interfaces.containers.collections;
 
 import apsd.classes.utilities.Box;
 import apsd.classes.utilities.Natural;
-import apsd.interfaces.containers.iterators.ForwardIterator;
 import apsd.interfaces.containers.sequences.RemovableAtSequence;
 
 public interface Chain<T extends Chain<T, Data>, Data> extends Collection<T, Data>, RemovableAtSequence<T, Data> {
@@ -14,26 +13,15 @@ public interface Chain<T extends Chain<T, Data>, Data> extends Collection<T, Dat
   /* ************************************************************************ */
 
   @Override
-  default public boolean Remove(Data data){
-	boolean removed = false;
-	Natural count = Natural.ZERO;
+  default public boolean Remove(Data data){ //TODO capire cosa cambi dalla Remove della RemovableSequenceAt
+  	if(data == null) return false;
 
-	ForwardIterator<Data> iter = FIterator();
-	Data cur_dat;
+	Natural idx = Search(data);
+	if(idx == null) return false;
 
-	 while (iter.IsValid()) {
-	 	 cur_dat = iter.DataNNext();
-	 	 if((data == null && cur_dat == null) || (data != null && data.equals(cur_dat))){
-			  AtNRemove(count);
-			  removed = true;
-			  break;
-		 }
-		 count = count.Increment();
-	 }
-
-  	return removed;
+	AtNRemove(idx);
+	return true;
   }
-
 
   /* ************************************************************************ */
   /* Override specific member functions from Sequence                         */
@@ -41,18 +29,17 @@ public interface Chain<T extends Chain<T, Data>, Data> extends Collection<T, Dat
 
   @Override
   default public Natural Search(Data data){
-    ForwardIterator<Data> iter = FIterator();
-    final Box<Natural> count = new Box<>(Natural.ZERO);
-    final Box<Boolean> founded = new Box<>(Boolean.FALSE);
+  	if(data == null) return null;
+  	Box<Natural> pos = new Box<>(Natural.Of(0));
 
-    iter.ForEachForward(cur_dat -> {
-        if((cur_dat == null && data == null) || (cur_dat != null && cur_dat.equals(data)))  founded.Set(Boolean.TRUE);
-        else count.Set(count.Get().Increment());
-        return founded.Get();
-    });
+	boolean result = TraverseForward(cur_dat -> {
+		if(data.equals(cur_dat)) return true;
+		pos.Set(pos.Get().Increment());
+		return false;
+	});
 
-    if(founded.Get() == false) return null;
-    return count.Get();
+	if(result) return pos.Get();
+	return null;
   }
 
 }

@@ -1,11 +1,11 @@
-6. Size - 1 da problemi nelle classi non dinamiche
 3.capire la differenza tra Search di Sequence e di Chain non sono le GetAt
-4.controllare le operazioni di shift di CircularVector
 5.chiedere a cosa servano vector in LLChain
-6.LLChain Remove NULL SAFE
-7.Filter della Collection O(n)
-8.Collection deve accettare i null
-9.headref e tailref se la lista e composta da un'elemento dovrebbero puntare allo stesos elemento
+7.Filter della Collection O(n) **X**
+9.headref e tailref se la lista e composta da un'elemento dovrebbero puntare allo stesos elemento **X**
+10.Strutture dati Sorted e Ordered possono contenere null
+11.Sistemare Collection & Set facendole Operare sulle classe e non su collection **X**
+13.Sistemare IsEqual set deve verificare due insiemi siano uguali anche se ci sono degli insiemi innestati
+14.Guardare Obsidian
 
 Commando Per Cancellare i .class
 

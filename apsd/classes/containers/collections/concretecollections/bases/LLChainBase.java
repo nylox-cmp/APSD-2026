@@ -37,7 +37,6 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
   /* Specific member functions of LLChainBase                                 */
   /* ************************************************************************ */
 
-
   protected Box<LLNode<Data>> GetNodeAt(Natural pos){
 	MutableForwardIterator<Box<LLNode<Data>>> iter = FRefIterator();
 	iter.Next(pos);
@@ -272,7 +271,6 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 	});
 	return sub;
   }
-
 
   /* ************************************************************************ */
   /* Override specific member functions from RemovableAtSequence              */

@@ -47,11 +47,9 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
 
     default public boolean IsEqual(TraversableContainer<?,Data> cont){
         if(cont == null || cont.Size().ToLong() != Size().ToLong()) return false;
-        final Box<Boolean> is_equal = new Box<>(true);
 
-        return TraverseForward(cur_dat -> {
-           if(this.Multiplicity(cur_dat).ToLong() == cont.Multiplicity(cur_dat).ToLong()) is_equal.Set(true);
-           return false;
+        return !TraverseForward(cur_dat -> {
+           return (this.Multiplicity(cur_dat).ToLong() == cont.Multiplicity(cur_dat).ToLong());
         });
     }
 

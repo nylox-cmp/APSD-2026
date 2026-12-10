@@ -30,15 +30,15 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
     return count.Get();
   }
 
-    default public boolean IsEqual(Sequence<?,Data> sequence){
-      if(sequence == null || Size().ToLong()  != sequence.Size().ToLong()) return false;
-      boolean is_equal = true;
+  default public boolean IsEqual(Sequence<?,Data> sequence){
+    if(sequence == null || Size().ToLong()  != sequence.Size().ToLong()) return false;
+    boolean is_equal = true;
 
-      for(long i = 0;i < Size().ToLong(); i++){
-          if(sequence.GetAt(Natural.Of(i)) != sequence.GetAt(Natural.Of(i))) is_equal = false;
-      }
+    for(long i = 0;i < Size().ToLong(); i++){
+      if(sequence.GetAt(Natural.Of(i)) != sequence.GetAt(Natural.Of(i))) is_equal = false;
+    }
 
-     return is_equal;
+    return is_equal;
   }
 
   public T SubSequence(Natural from,Natural to);
