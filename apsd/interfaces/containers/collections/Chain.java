@@ -1,6 +1,5 @@
 package apsd.interfaces.containers.collections;
 
-import apsd.classes.utilities.Box;
 import apsd.classes.utilities.Natural;
 import apsd.interfaces.containers.sequences.RemovableAtSequence;
 
@@ -13,14 +12,8 @@ public interface Chain<T extends Chain<T, Data>, Data> extends Collection<T, Dat
   /* ************************************************************************ */
 
   @Override
-  default public boolean Remove(Data data){ //TODO capire cosa cambi dalla Remove della RemovableSequenceAt
-  	if(data == null) return false;
-
-	Natural idx = Search(data);
-	if(idx == null) return false;
-
-	AtNRemove(idx);
-	return true;
+  default public boolean Remove(Data data){
+  	return (data == null) ? false : RemovableAtSequence.super.Remove(data);
   }
 
   /* ************************************************************************ */
@@ -29,17 +22,7 @@ public interface Chain<T extends Chain<T, Data>, Data> extends Collection<T, Dat
 
   @Override
   default public Natural Search(Data data){
-  	if(data == null) return null;
-  	Box<Natural> pos = new Box<>(Natural.Of(0));
-
-	boolean result = TraverseForward(cur_dat -> {
-		if(data.equals(cur_dat)) return true;
-		pos.Set(pos.Get().Increment());
-		return false;
-	});
-
-	if(result) return pos.Get();
-	return null;
+  	return (data == null) ? null : RemovableAtSequence.super.Search(data);
   }
 
 }

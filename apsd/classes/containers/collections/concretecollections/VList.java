@@ -36,12 +36,18 @@ public class VList<Data> extends VChainBase<VList<Data>,Data> implements List<VL
   /* Override specific member functions from MutableSequence                  */
   /* ************************************************************************ */
 
-  public void SetAt(Data data,Natural idx){ vec.SetAt(data,idx);}
+  public void SetAt(Data data,Natural idx){
+    if(data == null) return;
+    vec.SetAt(data,idx);
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from InsertableAtSequence             */
   /* ************************************************************************ */
 
-  public void InsertAt(Data data,Natural idx){ vec.InsertAt(data,idx);}
+  public void InsertAt(Data data,Natural idx){
+    if(data == null) return;
+    vec.InsertAt(data,idx);
+  }
 
 }

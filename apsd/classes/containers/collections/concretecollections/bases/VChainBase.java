@@ -62,15 +62,8 @@ abstract public class VChainBase<T extends VChainBase<T,Data>, Data>  implements
   public T SubSequence(Natural from,Natural to){
   	if(from == null || to == null) throw new NullPointerException("Natural cant be null");
 
-  	long start = ExcIfOutOfBound(from);
-  	long end = ExcIfOutOfBound(to);
-  	if (start > end) throw new IndexOutOfBoundsException("from (" + start + ") > to (" + end + ")");
-
   	T sub = Empty();
-  	sub.vec.Expand(Natural.Of(end - start + 1));
-  	for(long i = start; i <= end; i++) {
-      sub.Insert(GetAt(Natural.Of(i)));
-    }
+  	sub.vec = vec.SubSequence(from,to);
   	return sub;
   }
 
@@ -93,7 +86,7 @@ abstract public class VChainBase<T extends VChainBase<T,Data>, Data>  implements
   	Natural old_size = Size();
 
   	for(long i = 0;i < Size().ToLong(); i++){
-		if(func.Apply(GetAt(Natural.Of(i))) ) AtNRemove(Natural.Of(i));
+		if(!func.Apply(GetAt(Natural.Of(i))) ) AtNRemove(Natural.Of(i));
 	}
   	return !old_size.equals(Size());
   }

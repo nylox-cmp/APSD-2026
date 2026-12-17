@@ -76,7 +76,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
 
   protected MutableForwardIterator<Data> VectorFIterator(){
     return new MutableForwardIterator<Data>() {
-      private long cur = 0L;
+      protected long cur = 0L;
 
       @Override
       public Data DataNNext() {
@@ -111,7 +111,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
 
   protected MutableBackwardIterator<Data> VectorBIterator(){
   return new MutableBackwardIterator<Data>() {
-      private long cur = Size().ToLong() - 1;
+      protected long cur = Size().ToLong() - 1;
 
       @Override
       public Data DataNPrev() {

@@ -11,9 +11,8 @@ public interface Set<T extends Set<T,Data>, Data> extends Collection<T,Data> {
   /* Specific member functions of Set                                         */
   /* ************************************************************************ */
 
-
   default public boolean IsEqual(Set<?,Data> set){ //TODO devè poter ricevere insiemi inestati verificare se siano uguali o meno
-  	if(set == null) return false;
+  	if(set == null || set.Size().ToLong() != Size().ToLong()) return false;
   	return !TraverseForward( cur_dat -> {
 	    return !set.Exists(cur_dat);
     });
@@ -40,7 +39,7 @@ public interface Set<T extends Set<T,Data>, Data> extends Collection<T,Data> {
 	ForwardIterator<Data> iter = FIterator();
 	while(iter.IsValid()){
 		Data data = iter.DataNNext();
-		Remove(data);
+		if(!collection.Exists(data)) Remove(data);
 	}
   }
 

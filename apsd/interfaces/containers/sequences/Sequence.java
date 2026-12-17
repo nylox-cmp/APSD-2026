@@ -32,13 +32,11 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
 
   default public boolean IsEqual(Sequence<?,Data> sequence){
     if(sequence == null || Size().ToLong()  != sequence.Size().ToLong()) return false;
-    boolean is_equal = true;
 
     for(long i = 0;i < Size().ToLong(); i++){
-      if(sequence.GetAt(Natural.Of(i)) != sequence.GetAt(Natural.Of(i))) is_equal = false;
+      if(sequence.GetAt(Natural.Of(i)) != GetAt(Natural.Of(i))) return false;
     }
-
-    return is_equal;
+    return true;
   }
 
   public T SubSequence(Natural from,Natural to);

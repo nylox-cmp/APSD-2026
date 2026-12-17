@@ -42,17 +42,19 @@ public interface SortedSequence<T extends SortedSequence<T, Data>, Data extends 
   /* ************************************************************************ */
 
   default public Natural Search(Data data){
+    if(data == null) return null;
+
     long low = 0L, high = Size().ToLong() -1;
     int result = 0;
 
     while(low <= high){
       long mid = low + (high - low) / 2;
       Data cur_dat = GetAt(Natural.Of(mid));
-      if(data != null) result = data.compareTo(cur_dat);
+      result = data.compareTo(cur_dat);
 
-      if(result == 0 || (data == null && cur_dat == null)) return Natural.Of(mid);
-      if(result < 0) low = mid +1;
-      if(result > 0) high = mid -1;
+      if(result == 0) return Natural.Of(mid);
+      if(result < 0) low = mid - 1;
+      if(result > 0) high = mid + 1;
     }
 
     return null;
@@ -63,15 +65,49 @@ public interface SortedSequence<T extends SortedSequence<T, Data>, Data extends 
   /* ************************************************************************ */
 
   default public Natural SearchPredecessor(Data data){
-    Natural pos = Search(data).Decrement();
-    if(!IsInBound(pos)) return null;
-    return pos;
+    if(data == null) return null;
+
+    long low = 0L, high = Size().ToLong() -1;
+    int result = 0;
+    Natural pred = null;
+
+    while(low <= high){
+       long mid = low + (high - low) / 2;
+       Data cur_dat = GetAt(Natural.Of(mid));
+       result = data.compareTo(cur_dat);
+
+      if(result < 0){
+        pred = Natural.Of(mid);
+        low = mid + 1;
+      }
+      else high = mid;
+    }
+
+    return pred;
   }
 
   default public Natural SearchSuccessor(Data data){
-    Natural pos = Search(data).Increment();
-     if(!IsInBound(pos)) return null;
-    return pos;
+    if(data == null) return null;
+
+    long low = 0L, high = Size().ToLong() -1;
+    int result = 0;
+    Natural succ = null;
+
+    while(low <= high){
+       long mid = low + (high - low) / 2;
+       Data cur_dat = GetAt(Natural.Of(mid));
+       result = data.compareTo(cur_dat);
+
+      if(result < 0){
+        low = mid + 1;
+      }
+      else{
+        succ = Natural.Of(mid);
+        high = mid;
+      }
+    }
+
+    return succ;
   }
 
 }

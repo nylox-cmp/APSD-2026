@@ -63,26 +63,26 @@ public class WStack<Data> implements Stack<WStack<Data>,Data> {
 
   public Data Top(){
     if(IsEmpty()) return null;
-    return lst.GetFirst();
+    return lst.GetLast();
   }
 
   public void Pop(){
     if(IsEmpty()) return;
-    lst.RemoveFirst();
+    lst.RemoveLast();
   }
 
-  public void Push(Data data){ lst.InsertFirst(data); }
+  public void Push(Data data){ lst.InsertLast(data); }
 
   public Data TopNPop(){
     if(IsEmpty()) return null;
-    return lst.FirstNRemove();
+    return lst.LastNRemove();
   }
 
-  public void SwapTop(Data data){ lst.GetNSetFirst(data); }
+  public void SwapTop(Data data){ lst.GetNSetLast(data); }
 
   public Data TopNSwap(Data data){
     if(IsEmpty()) return null;
-    return lst.GetNSetFirst(data);
+    return lst.GetNSetLast(data);
   }
 
 }

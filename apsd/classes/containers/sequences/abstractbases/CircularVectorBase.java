@@ -75,6 +75,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T,Data>, D
   @Override
   public void ShiftLeft(Natural pos, Natural num) {
     if (pos == null || num == null) throw new NullPointerException("Natural cannot be null!");
+    System.out.println(pos.ToLong() + " " + num.ToLong());
 
     long idx = pos.ToLong();
     long len = num.ToLong();
@@ -83,15 +84,16 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T,Data>, D
     if (len > idx) len = idx;
 
     if (idx < size - idx) {
-      long wrt = idx - 1;
-      long rdr = wrt - len;
-      for (; 0 <= rdr; rdr--, wrt--) {
-        Natural natrdr = Natural.Of(rdr);
-        SetAt(GetAt(natrdr), Natural.Of(wrt));
+      long wr = idx - 1;
+      long rd = wr - len;
+      for (; 0 <= rd; rd--, wr--) {
+        Natural natrdr = Natural.Of(rd);
+        SetAt(GetAt(natrdr), Natural.Of(wr));
       }
       start = (start + num.ToLong()) % arr.length;
-      for (wrt = size - len; wrt < size; wrt++) {
-        SetAt(null, Natural.Of(wrt));
+      System.out.println(Natural.Of(len).ToLong() + " " + Natural.Of(idx + len).ToLong() + " " + Natural.Of(len).ToLong());
+      for (wr = size - len; wr < size; wr++) {
+        SetAt(null, Natural.Of(wr));
       }
     }
     else super.ShiftLeft(pos, num);
@@ -100,6 +102,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T,Data>, D
   @Override
   public void ShiftRight(Natural pos, Natural num) {
     if (pos == null || num == null) throw new NullPointerException("Natural cannot be null!");
+    System.out.println(pos.ToLong() + " " + num.ToLong());
 
     long idx = pos.ToLong();
     long len = num.ToLong();
@@ -109,7 +112,8 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T,Data>, D
 
     if(idx < size - idx) {
       start = (arr.length + start - len) % arr.length;
-      super.ShiftLeft(Natural.Of(len), Natural.Of(idx + len), Natural.Of(len));
+      System.out.println(Natural.Of(len).ToLong() + " " + Natural.Of(idx + len).ToLong() + " " + Natural.Of(len).ToLong());
+      super.ShiftRight(Natural.Of(len), Natural.Of(idx + len), Natural.Of(len));
     }
     else super.ShiftRight(pos, num);
   }

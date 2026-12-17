@@ -1,11 +1,7 @@
-3.capire la differenza tra Search di Sequence e di Chain non sono le GetAt
 5.chiedere a cosa servano vector in LLChain
-7.Filter della Collection O(n) **X**
-9.headref e tailref se la lista e composta da un'elemento dovrebbero puntare allo stesos elemento **X**
-10.Strutture dati Sorted e Ordered possono contenere null
-11.Sistemare Collection & Set facendole Operare sulle classe e non su collection **X**
 13.Sistemare IsEqual set deve verificare due insiemi siano uguali anche se ci sono degli insiemi innestati
-14.Guardare Obsidian
+15.Capire se i metodi di Chain e SortedChain variano da quelli di Sequence solo per la mancanza di null
+16.Fixare le Circular Shift
 
 Commando Per Cancellare i .class
 

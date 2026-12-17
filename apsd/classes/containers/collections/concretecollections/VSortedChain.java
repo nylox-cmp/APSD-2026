@@ -1,12 +1,12 @@
 package apsd.classes.containers.collections.concretecollections;
 
-// import apsd.classes.containers.collections.concretecollections.bases.VChainBase;
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.TraversableContainer;
-// import apsd.interfaces.containers.collections.ordered.SortedChain;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.classes.containers.collections.concretecollections.bases.VChainBase;
+import apsd.interfaces.containers.collections.ordered.SortedChain;
 
 /** Object: Concrete set implementation via (dynamic circular) vector. */
-public class VSortedChain<Data> {
+public class VSortedChain<Data extends Comparable<Data>>  extends VChainBase<VSortedChain<Data>,Data> implements SortedChain<VSortedChain<Data>, Data> {
   // Must extend VChainBase.
   // Must implement SortedChain.
   // Data must extend Comparable.
@@ -15,26 +15,56 @@ public class VSortedChain<Data> {
   /* Fields and constructors                                                  */
   /* ************************************************************************ */
 
-  // VSortedChain()
-  // VSortedChain(TraversableContainer<?, Data> con)
+  public VSortedChain(){ super();}
+  public VSortedChain(TraversableContainer<?, Data> con){ super(con); }
 
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */
   /* ************************************************************************ */
 
-  // Empty
+  public VSortedChain<Data> Empty(){ return new VSortedChain<>();}
 
   /* ************************************************************************ */
   /* Override specific member functions from InsertableContainer              */
   /* ************************************************************************ */
 
-  // Insert
+  public boolean Insert(Data data){
+   if(data == null) return false;
+   Natural prev = SearchPredecessor(data);
+   Natural pos = (prev == null) ? Natural.ZERO : prev.Increment();
+
+   vec.Expand();
+   vec.ShiftRight(pos);
+   vec.SetAt(data,pos);
+   return true;
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from Chain                            */
   /* ************************************************************************ */
 
-  // InsertIfAbsent
-  // RemoveOccurrences
+  public boolean InsertIfAbsent(Data data){
+    if(data == null) return false;
+    Natural prev = SearchPredecessor(data);
+    Natural pos = (prev == null) ? Natural.ZERO : prev.Increment();
+    if(IsInBound(pos) && vec.GetAt(pos).equals(data)) return false;
+
+    vec.Expand();
+    vec.ShiftRight(pos);
+    vec.SetAt(data,pos);
+    return true;
+  }
+
+  public void RemoveOccurrences(Data data){
+    if(data == null) return;
+    Natural prev = SearchPredecessor(data);
+    Natural next  = SearchSuccessor(data);
+
+    long start = (prev == null) ? prev.ToLong() + 1 : 0L;
+    long end = (next == null) ? next.ToLong() : Size().ToLong();
+
+    vec.ShiftLeft(Natural.Of(end),Natural.Of(end - start));
+    vec.Reduce(Natural.Of(end - start));
+  }
 
 }

@@ -31,10 +31,8 @@ public interface SortedRemovableAtSequence<T extends SortedRemovableAtSequence<T
   }
 
   default public Data SuccessorNRemove(Data data){
-  	Data suc = Successor(data);
-  	if(suc != null) Remove(suc);
-  	return suc;
+  	Data next = Successor(data);
+  	if(next != null) Remove(next);
+  	return next;
   }
-
-
 }

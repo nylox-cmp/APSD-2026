@@ -11,26 +11,6 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
   /* Specific member functions of Vector                                      */
   /* ************************************************************************ */
 
-  default public void ShiftLeft(Natural begin,Natural end,Natural num){
-  	if(begin == null || end == null || num == null) throw new NullPointerException("Natural cant be null");
-  	ExcIfOutOfBound(begin);
-  	ExcIfOutOfBound(end);
-  	if (begin.ToLong() > end.ToLong()) throw new IndexOutOfBoundsException("begin must not be greater than end");
-
-	long rd = begin.ToLong();
-	long wr = begin.ToLong() - num.ToLong();
-
-	while(rd <= end.ToLong()){
-		if(wr >= 0) SetAt(GetAt(Natural.Of(rd)),Natural.Of(wr));
-		rd++;
-		wr++;
-	}
-	while(wr <= end.ToLong()){
-		SetAt(null,Natural.Of(wr));
-		wr++;
-	}
-  }
-
   default public void ShiftRight(Natural begin,Natural end,Natural num){
     if(begin == null || end == null || num == null) throw new NullPointerException("Natural cant be null");
   	ExcIfOutOfBound(begin);
@@ -49,7 +29,26 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
 		if(IsInBound(Natural.Of(wr))) SetAt(null,Natural.Of(wr));
 		wr--;
 	}
+  }
 
+  default public void ShiftLeft(Natural begin,Natural end,Natural num){
+  	if(begin == null || end == null || num == null) throw new NullPointerException("Natural cant be null");
+  	ExcIfOutOfBound(begin);
+  	ExcIfOutOfBound(end);
+  	if (begin.ToLong() > end.ToLong()) throw new IndexOutOfBoundsException("begin must not be greater than end");
+
+	long rd = begin.ToLong();
+	long wr = begin.ToLong() - num.ToLong();
+
+	while(rd <= end.ToLong()){
+		if(wr >= 0) SetAt(GetAt(Natural.Of(rd)),Natural.Of(wr));
+		rd++;
+		wr++;
+	}
+	while(wr <= end.ToLong()){
+		SetAt(null,Natural.Of(wr));
+		wr++;
+	}
   }
 
 	  /* ************************************************************************ */
@@ -76,8 +75,15 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
  default public void ShiftFirstLeft() { ShiftLeft(Natural.ZERO);}
  default public void ShiftFirstRight() { ShiftRight(Natural.ZERO);}
 
- default public void ShiftLastLeft() { ShiftLeft(Natural.Of(Size().ToLong() - 1));}
- default public void ShiftLastRight() { ShiftRight(Natural.Of(Size().ToLong() - 1));}
+ default public void ShiftLastLeft() {
+   if(IsEmpty()) return;
+   ShiftLeft(Natural.Of(Size().ToLong() - 1));
+ }
+
+ default public void ShiftLastRight() {
+   if(IsEmpty()) return;
+   ShiftRight(Natural.Of(Size().ToLong() - 1));
+ }
 
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */

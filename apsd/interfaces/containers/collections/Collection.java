@@ -19,7 +19,7 @@ public interface Collection<T extends Collection<T,Data>, Data> extends Clearabl
   /* ************************************************************************ */
 
   default public boolean InsertIfAbsent(Data data){
-  	if(Exists(data)) return false;
+  	if(data == null || Exists(data)) return false;
 	Insert(data);
 	return true;
   }
@@ -53,12 +53,7 @@ public interface Collection<T extends Collection<T,Data>, Data> extends Clearabl
 
   default public void Difference(Collection<?,Data> collection){
   	if(collection == null) return;
-
-	ForwardIterator<Data> col_iter = collection.FIterator();
-	while(col_iter.IsValid()){
-		final Data data = col_iter.DataNNext();
-		Filter(cur_dat -> !(cur_dat.equals(data)) );
-	}
+	SomeRemoved(collection);
   }
 
   default public void Intersection(Collection<?,Data> collection){
@@ -67,7 +62,7 @@ public interface Collection<T extends Collection<T,Data>, Data> extends Clearabl
 	ForwardIterator<Data> iter = FIterator();
 	while(iter.IsValid()){
 		Data data = iter.DataNNext();
-		RemoveOccurrences(data);
+		if(collection.Multiplicity(data).ToLong() == 0) RemoveOccurrences(data);
 	}
   }
 
@@ -76,8 +71,7 @@ public interface Collection<T extends Collection<T,Data>, Data> extends Clearabl
   /* ************************************************************************ */
 
   default public void Clear(){
-	ForwardIterator<Data> iter = FIterator();
-	while(iter.IsValid()) Remove(iter.DataNNext());
+   Filter(dat -> false);
   }
 
 }

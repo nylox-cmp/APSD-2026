@@ -40,9 +40,9 @@ public interface OrderedRemovableContainer<T extends OrderedRemovableContainer<T
   }
 
   default public Data SuccessorNRemove(Data data) {
-    Data succ = Successor(data);
-    if (succ != null) Remove(succ);
-    return succ;
+    Data next = Successor(data);
+    if (next != null) Remove(next);
+    return next;
   }
 
 }

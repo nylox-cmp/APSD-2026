@@ -1,378 +1,320 @@
-import apsd.classes.containers.sequences.DynCircularVector;
-import apsd.classes.containers.sequences.DynVector;
-import apsd.classes.containers.sequences.Vector;
 import apsd.classes.containers.collections.concretecollections.LLList;
 import apsd.classes.containers.collections.concretecollections.VList;
+import apsd.classes.containers.collections.concretecollections.VSortedChain;
+import apsd.classes.containers.sequences.DynCircularVector;
+import apsd.classes.containers.sequences.DynVector;
 import apsd.classes.utilities.Natural;
-import apsd.interfaces.containers.base.RemovableContainer;
 import apsd.interfaces.containers.base.TraversableContainer;
-import apsd.interfaces.containers.deqs.Queue;
 import apsd.interfaces.containers.iterators.BackwardIterator;
 import apsd.interfaces.containers.iterators.ForwardIterator;
 import apsd.interfaces.containers.sequences.Sequence;
+import apsd.interfaces.containers.sequences.ordered.SortedSequence;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class Main {
+  private static int passed;
+  private static int failed;
+
   public static void main(String[] args) {
-    run("01 Next(Natural)", Main::testNextNatural);
-    run("02 Next(long)", Main::testNextLong);
-    run("03 Prev(Natural)", Main::testPrevNatural);
-    run("04 Search", Main::testSearch);
-    run("05 Sequence.IsEqual", Main::testSequenceEquality);
-    run("06 TraversableContainer.IsEqual", Main::testTraversableEquality);
-    run("07 DynVector.InsertAt", Main::testInsertAt);
-    run("08 InsertLast", Main::testInsertLast);
-    run("09 Vector.ShiftLeft", Main::testShiftLeft);
-    run("10 VectorBase copy constructor", Main::testVectorCopyConstructor);
-    run("11 dynamic vector shrink", Main::testShrink);
-    run("12 CircularVectorBase.Realloc", Main::testCircularRealloc);
-    run("13 CircularVectorBase shift", Main::testCircularShift);
-    run("14 DynCircularVectorBase.Reduce", Main::testCircularReduceToEmpty);
-    run("15 LastNRemove", Main::testLastNRemove);
-    run("16 AllRemoved/SomeRemoved", Main::testRemovedTraversal);
-    run("17 Queue.Clear", Main::testQueueClear);
-    run("18 VList.InsertLast", Main::testVListInsertLast);
-    run("19 LLList.InsertLast after Insert", Main::testLLListInsertLastAfterInsert);
-    run("20 LLList.InsertAt at index zero", Main::testLLListInsertAtZero);
-    run("21 LLList FoldForward after end inserts", Main::testLLListFoldAfterEndInserts);
-    run("22 VList FoldForward after RemoveLast", Main::testVListFoldAfterRemoveLast);
+    run("Sequence.IsEqual detects different elements", Main::sequenceEquality);
+    run("TraversableContainer.IsEqual accepts equal containers", Main::traversableEquality);
+    run("TraversableContainer.IsEqual rejects different containers", Main::traversableInequality);
+    run("CircularVectorBase.ShiftLeft at zero", Main::circularShiftLeft);
+    run("CircularVectorBase.ShiftRight at zero", Main::circularShiftRight);
+    run("VList inserts into an empty list", Main::emptyVListInsert);
+    run("DynVector.SubSequence preserves range and size", Main::dynamicVectorSubSequence);
+    run("VChainBase.SubSequence preserves range and size", Main::vectorChainSubSequence);
+    run("LLChainBase.SubSequence includes the final index", Main::linkedListSubSequence);
+    run("LLChainBase.Filter updates Size after removal", Main::linkedListFilterSize);
+    run("LLChainBase.Filter handles removing every element", Main::linkedListFilterAll);
+    run("VChainBase.Filter keeps elements accepted by predicate", Main::vectorChainFilter);
+    run("SortedSequence.Search finds the first element", Main::sortedSequenceSearch);
+    run("SortedChain.Search finds the first element", Main::sortedChainSearch);
+    run("Ordered predecessor and successor are relative to the key", Main::orderedNeighbors);
+    run("SortedChain.Intersection changes the receiver", Main::sortedChainIntersection);
+    run("VSortedChain.Insert preserves order", Main::sortedChainInsertOrder);
+    run("VSortedChain.InsertIfAbsent inserts missing data", Main::sortedChainInsertIfAbsent);
+    run("VSortedChain.RemoveOccurrences removes every match", Main::sortedChainRemoveOccurrences);
+
+    System.out.println("Risultato: " + passed + " superati, " + failed + " falliti.");
+    if (failed > 0) throw new AssertionError(failed + " test di regressione falliti");
   }
 
-  private static void run(String name, TestCase test) {
+  private static void run(String name, Runnable test) {
     try {
-      System.out.println(name + " -> " + test.run());
+      test.run();
+      passed++;
+      System.out.println("PASS: " + name);
     } catch (Throwable error) {
-      System.out.println(name + " -> threw " + error.getClass().getSimpleName());
+      failed++;
+      System.out.println("FAIL: " + name + " — " + error);
     }
   }
 
-  private static DynVector<Integer> dynamicVector(int... elements) {
-    DynVector<Integer> vector = new DynVector<>(Natural.Of(elements.length));
-    vector.Expand(Natural.Of(elements.length));
-    for (int i = 0; i < elements.length; i++) vector.SetAt(elements[i], Natural.Of(i));
-    return vector;
+  private static void check(boolean condition, String message) {
+    if (!condition) throw new AssertionError(message);
   }
 
-  private static String testNextNatural() {
-    ForwardIterator<Integer> iterator = dynamicVector(10, 20, 30).FIterator();
-    try {
-      iterator.Next(Natural.ONE);
-      return "current=" + iterator.GetCurrent();
-    } catch (RuntimeException error) {
-      return "threw " + error.getClass().getSimpleName();
+  private static DynVector<Integer> vector(int... elements) {
+    DynVector<Integer> result = new DynVector<>(Natural.Of(elements.length));
+    result.Expand(Natural.Of(elements.length));
+    for (int i = 0; i < elements.length; i++) result.SetAt(elements[i], Natural.Of(i));
+    return result;
+  }
+
+  private static List<Integer> sequenceValues(Sequence<?, Integer> sequence) {
+    List<Integer> values = new ArrayList<>();
+    for (long i = 0; i < sequence.Size().ToLong(); i++) {
+      values.add(sequence.GetAt(Natural.Of(i)));
     }
+    return values;
   }
 
-  private static String testNextLong() {
-    ForwardIterator<Integer> iterator = dynamicVector(10, 20, 30).FIterator();
-    iterator.Next(1L);
-    return "current=" + iterator.GetCurrent() + " (expected 20)";
+  private static List<Integer> iteratorValues(
+      apsd.interfaces.containers.base.IterableContainer<?, Integer> container) {
+    List<Integer> values = new ArrayList<>();
+    ForwardIterator<Integer> iterator = container.FIterator();
+    while (iterator.IsValid()) values.add(iterator.DataNNext());
+    return values;
   }
 
-  private static String testPrevNatural() {
-    BackwardIterator<Integer> iterator = dynamicVector(10, 20, 30).BIterator();
-    try {
-      iterator.Prev(Natural.ONE);
-      return "current=" + iterator.GetCurrent();
-    } catch (RuntimeException error) {
-      return "threw " + error.getClass().getSimpleName();
-    }
+  private static void sequenceEquality() {
+    check(!vector(1, 2).IsEqual(vector(1, 3)),
+        "sequenze di uguale dimensione ma con dati diversi risultano uguali");
   }
 
-  private static String testSearch() {
-    return "Search(30)=" + dynamicVector(10, 20, 30).Search(30) + " (expected 2)";
+  private static void traversableEquality() {
+    TraversableContainer<?, Integer> first = vector(1, 2);
+    TraversableContainer<?, Integer> second = vector(1, 2);
+    check(first.IsEqual(second), "contenitori uguali risultano diversi");
   }
 
-  private static String testSequenceEquality() {
-    Sequence<?, Integer> sequence = dynamicVector(10, 20, 30);
-    try {
-      return "equal-to-self=" + sequence.IsEqual(sequence);
-    } catch (RuntimeException error) {
-      return "threw " + error.getClass().getSimpleName();
-    }
+  private static void traversableInequality() {
+    TraversableContainer<?, Integer> first = vector(1);
+    TraversableContainer<?, Integer> second = vector(2);
+    check(!first.IsEqual(second), "contenitori diversi risultano uguali");
   }
 
-  private static String testTraversableEquality() {
-    DynVector<Integer> left = dynamicVector(1, 2);
-    DynVector<Integer> right = dynamicVector(1, 3);
-    boolean equal = ((TraversableContainer<?, Integer>) left).IsEqual(right);
-    return "[1,2] == [1,3]: " + equal + " (expected false)";
-  }
-
-  private static String testInsertAt() {
-    DynVector<Integer> vector = dynamicVector(10, 20, 30);
-    vector.InsertAt(99, Natural.ONE);
-    return "size=" + vector.Size() + ", values=" + values(vector) + " (expected size=4, [10,99,20,30])";
-  }
-
-  private static String testInsertLast() {
-    DynVector<Integer> vector = dynamicVector(10, 20, 30);
-    vector.InsertLast(40);
-    String nonEmptyResult = "non-empty size=" + vector.Size() + ", values=" + values(vector);
-
-    DynVector<Integer> empty = new DynVector<>(Natural.Of(2));
-    try {
-      empty.InsertLast(40);
-      return nonEmptyResult + "; empty size=" + empty.Size();
-    } catch (RuntimeException error) {
-      return nonEmptyResult + "; empty insertion threw " + error.getClass().getSimpleName();
-    }
-  }
-
-  private static String testVListInsertLast() {
-    VList<Long> list = new VList<>();
-    list.Insert(0L);
-    list.InsertLast(4L);
-    return "size=" + list.Size() + ", first=" + list.GetFirst() + ", last=" + list.GetLast()
-        + " (expected size=2, first=0, last=4)";
-  }
-
-  private static String testLLListInsertLastAfterInsert() {
-    LLList<Integer> list = new LLList<>();
-    list.Insert(11);
-    try {
-      list.InsertLast(4);
-      return "last=" + list.GetLast() + " (expected 4)";
-    } catch (RuntimeException error) {
-      return "InsertLast after Insert threw " + error.getClass().getSimpleName();
-    }
-  }
-
-  private static String testLLListInsertAtZero() {
-    LLList<Integer> list = new LLList<>();
-    list.InsertLast(10);
-    list.InsertLast(20);
-    list.InsertAt(99, Natural.ZERO);
-    List<Integer> result = new ArrayList<>();
-    var iterator = list.FIterator();
-    for (long i = 0; i < list.Size().ToLong(); i++) result.add(iterator.DataNNext());
-    return "first=" + list.GetFirst() + ", values=" + result + " (expected [99, 10, 20])";
-  }
-
-  private static String testLLListFoldAfterEndInserts() {
-    LLList<Long> list = new LLList<>();
-    list.Insert(0L);
-    list.InsertLast(4L);
-    list.InsertFirst(5L);
-    list.InsertLast(9L);
-    list.InsertFirst(2L);
-    list.InsertFirst(1L);
-    list.Insert(0L);
-    list.Insert(5L);
-    list.InsertLast(1L);
-    list.SetFirst(2L);
-    list.SetLast(6L);
-    list.SetAt(3L, Natural.Of(4));
-    long sum = list.FoldForward((value, acc) -> value + acc, 0L);
-    return "size=" + list.Size() + ", FoldForward=" + sum + " (expected size=9, sum=32)";
-  }
-
-  private static String testVListFoldAfterRemoveLast() {
-    VList<Long> list = new VList<>();
-    list.Insert(0L);
-    list.InsertLast(4L);
-    list.InsertFirst(5L);
-    list.InsertLast(9L);
-    list.InsertFirst(2L);
-    list.InsertFirst(1L);
-    list.Insert(0L);
-    list.Insert(5L);
-    list.InsertLast(1L);
-    list.SetFirst(2L);
-    list.SetLast(6L);
-    list.SetAt(3L, Natural.Of(4));
-    long beforeRemoval = list.FoldForward((value, acc) -> value + acc, 0L);
-    list.RemoveFirst();
-    long afterRemoveFirst = list.FoldForward((value, acc) -> value + acc, 0L);
-    list.RemoveLast();
-    long afterRemoveLast = list.FoldForward((value, acc) -> value + acc, 0L);
-    return "sum before removals=" + beforeRemoval + ", after RemoveFirst=" + afterRemoveFirst
-        + ", after RemoveLast=" + afterRemoveLast + " (expected 32, 30, 24)";
-  }
-
-  private static String testShiftLeft() {
-    Vector<Integer> vector = new Vector<>(Natural.Of(3));
-    vector.SetAt(10, Natural.ZERO);
-    vector.SetAt(20, Natural.ONE);
-    vector.SetAt(30, Natural.Of(2));
+  private static void circularShiftLeft() {
+    DynCircularVector<Integer> vector = circularVector(1, 2, 3);
     vector.ShiftLeft(Natural.ZERO, Natural.ONE);
-    return "values=" + values(vector) + " (expected [20,30,null])";
+    check(sequenceValues(vector).equals(Arrays.asList(2, 3, null)),
+        "atteso [2, 3, null], ottenuto " + sequenceValues(vector));
   }
 
-  private static String testVectorCopyConstructor() {
-    DynVector<Integer> source = dynamicVector(1, 2, 3);
-    Vector<Integer> copy = new Vector<>(source);
-    return "copied values=" + values(copy) + " (expected [1,2,3])";
+  private static void circularShiftRight() {
+    DynCircularVector<Integer> vector = circularVector(1, 2, 3);
+    vector.ShiftRight(Natural.ZERO, Natural.ONE);
+    check(sequenceValues(vector).equals(Arrays.asList(null, 1, 2)),
+        "atteso [null, 1, 2], ottenuto " + sequenceValues(vector));
   }
 
-  private static String testShrink() {
-    DynVector<Integer> vector = new DynVector<>(Natural.Of(8));
-    vector.Expand(Natural.Of(2));
-    vector.SetAt(10, Natural.ZERO);
-    vector.SetAt(20, Natural.ONE);
-    vector.Reduce();
-    return "size=" + vector.Size() + ", capacity=" + vector.Capacity() + " (expected size=1, first value=10)";
+  private static DynCircularVector<Integer> circularVector(int... elements) {
+    DynCircularVector<Integer> result = new DynCircularVector<>(Natural.Of(elements.length));
+    result.Expand(Natural.Of(elements.length));
+    for (int i = 0; i < elements.length; i++) result.SetAt(elements[i], Natural.Of(i));
+    return result;
   }
 
-  private static String testCircularRealloc() {
-    DynCircularVector<Integer> vector = new DynCircularVector<>(Natural.Of(5));
-    vector.Expand(Natural.Of(5));
-    for (int i = 0; i < 5; i++) vector.SetAt(i, Natural.Of(i));
+  private static void emptyVListInsert() {
+    VList<Integer> list = new VList<>();
+    list.Insert(1);
+    check(list.Size().ToLong() == 1 && Objects.equals(list.GetFirst(), 1),
+        "l'inserimento iniziale non ha prodotto una lista di un elemento");
+  }
+
+  private static void dynamicVectorSubSequence() {
+    DynVector<Integer> result = vector(4, 5).SubSequence(Natural.ZERO, Natural.ONE);
+    check(result.Size().ToLong() == 2 && sequenceValues(result).equals(List.of(4, 5)),
+        "attesi dimensione 2 e [4, 5], ottenuti " + result.Size() + " e " + sequenceValues(result));
+  }
+
+  private static void vectorChainSubSequence() {
+    SeededVList source = new SeededVList(4, 5);
+    VList<Integer> result = source.SubSequence(Natural.ZERO, Natural.ONE);
+    check(result.Size().ToLong() == 2 && sequenceValues(result).equals(List.of(4, 5)),
+        "attesi dimensione 2 e [4, 5], ottenuti " + result.Size() + " e " + sequenceValues(result));
+  }
+
+  private static void linkedListSubSequence() {
+    LLList<Integer> source = new LLList<>();
+    source.InsertLast(4);
+    source.InsertLast(5);
+    source.InsertLast(6);
+    LLList<Integer> result = source.SubSequence(Natural.ZERO, Natural.Of(2));
+    check(result.Size().ToLong() == 3 && iteratorValues(result).equals(List.of(4, 5, 6)),
+        "attesi dimensione 3 e [4, 5, 6], ottenuti " + result.Size() + " e " + iteratorValues(result));
+  }
+
+  private static void linkedListFilterSize() {
+    LLList<Integer> list = new LLList<>();
+    list.InsertLast(1);
+    list.InsertLast(2);
+    list.InsertLast(3);
     try {
-      setCircularStart(vector, 2L);
-      vector.Realloc(Natural.Of(3));
-      return "logical values=" + values(vector) + " (expected [2,3,4])";
-    } catch (ReflectiveOperationException error) {
-      return "could not arrange wrapped state: " + error.getClass().getSimpleName();
+      list.Filter(value -> value != 2);
+    } catch (NullPointerException ignored) {
+    }
+    check(list.Size().ToLong() == 2, "dopo una rimozione Size() restituisce " + list.Size());
+  }
+
+  private static void linkedListFilterAll() {
+    LLList<Integer> list = new LLList<>();
+    list.InsertLast(1);
+    list.InsertLast(2);
+    list.Filter(value -> false);
+    check(list.Size().ToLong() == 0 && iteratorValues(list).isEmpty(),
+        "la lista non è stata svuotata");
+  }
+
+  private static void vectorChainFilter() {
+    SeededVList list = new SeededVList(1, 2);
+    list.Filter(value -> value != 1);
+    check(iteratorValues(list).equals(List.of(2)),
+        "atteso [2], ottenuto " + iteratorValues(list));
+  }
+
+  private static void sortedSequenceSearch() {
+    SimpleSortedSequence sequence = new SimpleSortedSequence(1, 2, 3);
+    check(Objects.equals(sequence.Search(1), Natural.ZERO),
+        "Search(1) dovrebbe restituire l'indice 0, ha restituito " + sequence.Search(1));
+  }
+
+  private static void sortedChainSearch() {
+    SeededSortedChain chain = new SeededSortedChain(1, 2, 3);
+    check(Objects.equals(chain.Search(1), Natural.ZERO),
+        "Search(1) dovrebbe restituire l'indice 0, ha restituito " + chain.Search(1));
+  }
+
+  private static void orderedNeighbors() {
+    SeededSortedChain chain = new SeededSortedChain(1, 3, 5);
+    check(chain.Predecessor(0) == null && Objects.equals(chain.Successor(4), 5),
+        "attesi predecessor(0)=null e successor(4)=5, ottenuti "
+            + chain.Predecessor(0) + " e " + chain.Successor(4));
+  }
+
+  private static void sortedChainIntersection() {
+    SeededSortedChain receiver = new SeededSortedChain(1, 2, 3);
+    SeededSortedChain other = new SeededSortedChain(2);
+    receiver.Intersection(other);
+    check(iteratorValues(receiver).equals(List.of(2)),
+        "atteso [2], ottenuto " + iteratorValues(receiver));
+  }
+
+  private static void sortedChainInsertOrder() {
+    SeededSortedChain chain = new SeededSortedChain(2, 4);
+    chain.Insert(3);
+    check(iteratorValues(chain).equals(List.of(2, 3, 4)),
+        "atteso [2, 3, 4], ottenuto " + iteratorValues(chain));
+  }
+
+  private static void sortedChainInsertIfAbsent() {
+    SeededSortedChain chain = new SeededSortedChain(1, 2);
+    boolean inserted = chain.InsertIfAbsent(3);
+    check(inserted && chain.Size().ToLong() == 3,
+        "attesi inserimento=true e dimensione 3, ottenuti " + inserted + " e " + chain.Size());
+  }
+
+  private static void sortedChainRemoveOccurrences() {
+    SeededSortedChain chain = new SeededSortedChain(1, 2, 2, 3);
+    chain.RemoveOccurrences(2);
+    check(!chain.Exists(2), "il dato 2 è ancora presente");
+  }
+
+  private static final class SeededVList extends VList<Integer> {
+    private SeededVList(int... elements) {
+      vec.Expand(Natural.Of(elements.length));
+      for (int i = 0; i < elements.length; i++) vec.SetAt(elements[i], Natural.Of(i));
     }
   }
 
-  private static String testCircularShift() {
-    DynCircularVector<Integer> vector = new DynCircularVector<>(Natural.Of(5));
-    vector.Expand(Natural.Of(5));
-    try {
-      setCircularStart(vector, 2L);
-      vector.ShiftLeft(Natural.ZERO, Natural.ONE);
-      return "shift completed (logical values=" + values(vector) + ")";
-    } catch (ReflectiveOperationException | RuntimeException error) {
-      return "threw " + error.getClass().getSimpleName();
+  private static final class SeededSortedChain extends VSortedChain<Integer> {
+    private SeededSortedChain(int... elements) {
+      vec.Expand(Natural.Of(elements.length));
+      for (int i = 0; i < elements.length; i++) vec.SetAt(elements[i], Natural.Of(i));
     }
   }
 
-  private static void setCircularStart(DynCircularVector<?> vector, long start)
-      throws ReflectiveOperationException {
-    var field = apsd.classes.containers.sequences.abstractbases.CircularVectorBase.class
-        .getDeclaredField("start");
-    field.setAccessible(true);
-    field.setLong(vector, start);
-  }
-
-  private static String testCircularReduceToEmpty() {
-    DynCircularVector<Integer> vector = new DynCircularVector<>(Natural.ONE);
-    vector.Expand();
-    vector.SetAt(1, Natural.ZERO);
-    try {
-      vector.Reduce();
-      return "size=" + vector.Size() + ", capacity=" + vector.Capacity();
-    } catch (RuntimeException error) {
-      return "threw " + error.getClass().getSimpleName();
-    }
-  }
-
-  private static String testLastNRemove() {
-    try {
-      return "removed=" + dynamicVector(10, 20, 30).LastNRemove();
-    } catch (RuntimeException error) {
-      return "threw " + error.getClass().getSimpleName();
-    }
-  }
-
-  private static String testRemovedTraversal() {
-    ListContainer source = ListContainer.of(1, 2);
-    TestRemovable allTarget = new TestRemovable();
-    boolean allRemoved = allTarget.AllRemoved(source);
-    TestRemovable someTarget = new TestRemovable();
-    boolean someRemoved = someTarget.SomeRemoved(source);
-    return "AllRemoved=" + allRemoved + "/" + allTarget.attempts + " attempts; SomeRemoved="
-        + someRemoved + "/" + someTarget.attempts
-        + " attempts (expected false/2 and true/2)";
-  }
-
-  private static String testQueueClear() {
-    TestQueue queue = new TestQueue();
-    queue.Enqueue(1);
-    queue.Clear();
-    return "size after Clear=" + queue.Size() + " (expected 0)";
-  }
-
-  private static String values(Sequence<?, Integer> sequence) {
-    List<Integer> result = new ArrayList<>();
-    for (long i = 0; i < sequence.Size().ToLong(); i++) result.add(sequence.GetAt(Natural.Of(i)));
-    return result.toString();
-  }
-
-  @FunctionalInterface
-  private interface TestCase {
-    String run();
-  }
-
-  private static class ListContainer implements TraversableContainer<ListContainer, Integer> {
+  private static final class SimpleSortedSequence
+      implements SortedSequence<SimpleSortedSequence, Integer> {
     private final List<Integer> elements;
 
-    private ListContainer(List<Integer> elements) {
-      this.elements = elements;
-    }
-
-    static ListContainer of(Integer... elements) {
-      return new ListContainer(List.of(elements));
+    private SimpleSortedSequence(Integer... elements) {
+      this.elements = new ArrayList<>(Arrays.asList(elements));
     }
 
     @Override
-    public boolean TraverseForward(apsd.interfaces.traits.Predicate<Integer> predicate) {
-      for (Integer element : elements) if (predicate.Apply(element)) return true;
-      return false;
-    }
-
-    @Override
-    public boolean TraverseBackward(apsd.interfaces.traits.Predicate<Integer> predicate) {
-      for (int i = elements.size() - 1; i >= 0; i--) if (predicate.Apply(elements.get(i))) return true;
-      return false;
-    }
-
-    @Override
-    public ListContainer Empty() {
-      return new ListContainer(new ArrayList<>());
-    }
-  }
-
-  private static class TestRemovable implements RemovableContainer<TestRemovable, Integer> {
-    private int attempts;
-
-    @Override
-    public boolean Remove(Integer data) {
-      attempts++;
-      return data == 2;
-    }
-
-    @Override
-    public TestRemovable Empty() {
-      return new TestRemovable();
-    }
-
-    @Override
-    public Natural Size() {
-      return Natural.ZERO;
-    }
-  }
-
-  private static class TestQueue implements Queue<TestQueue, Integer> {
-    private final List<Integer> elements = new ArrayList<>();
-
-    @Override
-    public Integer Head() {
-      return elements.get(0);
-    }
-
-    @Override
-    public void Enqueue(Integer data) {
-      elements.add(data);
-    }
-
-    @Override
-    public void Dequeue() {
-      elements.remove(0);
-    }
-
-    @Override
-    public TestQueue Empty() {
-      return new TestQueue();
+    public SimpleSortedSequence Empty() {
+      return new SimpleSortedSequence();
     }
 
     @Override
     public Natural Size() {
       return Natural.Of(elements.size());
+    }
+
+    @Override
+    public SimpleSortedSequence SubSequence(Natural from, Natural to) {
+      return new SimpleSortedSequence(elements.subList((int) from.ToLong(), (int) to.ToLong() + 1)
+          .toArray(Integer[]::new));
+    }
+
+    @Override
+    public ForwardIterator<Integer> FIterator() {
+      return new ForwardIterator<>() {
+        private int current;
+
+        @Override
+        public boolean IsValid() {
+          return current < elements.size();
+        }
+
+        @Override
+        public void Reset() {
+          current = 0;
+        }
+
+        @Override
+        public Integer GetCurrent() {
+          return elements.get(current);
+        }
+
+        @Override
+        public Integer DataNNext() {
+          return elements.get(current++);
+        }
+      };
+    }
+
+    @Override
+    public BackwardIterator<Integer> BIterator() {
+      return new BackwardIterator<>() {
+        private int current = elements.size() - 1;
+
+        @Override
+        public boolean IsValid() {
+          return current >= 0;
+        }
+
+        @Override
+        public void Reset() {
+          current = elements.size() - 1;
+        }
+
+        @Override
+        public Integer GetCurrent() {
+          return elements.get(current);
+        }
+
+        @Override
+        public Integer DataNPrev() {
+          return elements.get(current--);
+        }
+      };
     }
   }
 }

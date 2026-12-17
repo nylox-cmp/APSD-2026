@@ -1,10 +1,11 @@
 package apsd.classes.containers.collections.concretecollections.bases;
 
-// import apsd.classes.containers.sequences.Vector;
+import apsd.classes.containers.sequences.Vector;
 import apsd.classes.utilities.Box;
 import apsd.classes.utilities.MutableNatural;
 import apsd.classes.utilities.Natural;
 import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.interfaces.containers.iterators.ForwardIterator;
 import apsd.interfaces.traits.Predicate;
 import apsd.interfaces.containers.collections.Chain;
 import apsd.interfaces.containers.iterators.MutableBackwardIterator;
@@ -45,7 +46,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
   protected MutableForwardIterator<Box<LLNode<Data>>> ListFRefIterator(){
   	return new MutableForwardIterator<Box<LLNode<Data>>>() {
-  		Box<LLNode<Data>> cur_nod = headref;
+  		protected Box<LLNode<Data>> cur_nod = headref;
 
 		@Override
 		public Box<LLNode<Data>> DataNNext() {
@@ -81,21 +82,25 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
   protected MutableBackwardIterator<Box<LLNode<Data>>> ListBRefIterator(){
 	return new MutableBackwardIterator<Box<LLNode<Data>>>() {
-		Box<LLNode<Data>> cur_nod = tailref;
-		long cur_pos = Size().ToLong() -1;
+		protected Vector<Box<LLNode<Data>>> arr = ResetVector();
+		protected long cur_pos = Size().ToLong() -1;
 
 		@Override
 		public Box<LLNode<Data>> DataNPrev() {
 			if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
-			Box<LLNode<Data>> node = GetCurrent();
-			cur_pos--;
-			return node;
+			return arr.GetAt(Natural.Of(cur_pos--));
+		}
+
+		@Override
+		public Box<LLNode<Data>> GetCurrent() {
+			if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
+			return arr.GetAt(Natural.Of(cur_pos));
 		}
 
 		@Override
 		public void SetCurrent(Box<LLNode<Data>> new_cur) {
 			if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
-			cur_nod = new_cur;
+			arr.SetAt(new_cur,Natural.Of(cur_pos));
 		}
 
 		@Override
@@ -105,21 +110,28 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
 		@Override
 		public void Reset() {
-			cur_nod = tailref;
-			cur_pos = Size().ToLong() -1;
+			cur_pos = -1L;
+            if (Size().IsZero()) {
+                arr = null;
+                return;
+            }
+            arr = ResetVector();
 		}
 
-		@Override
-		public Box<LLNode<Data>> GetCurrent() {
-			if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
-			cur_nod = GetNodeAt(Natural.Of(cur_pos));
-			return cur_nod;
+		protected Vector<Box<LLNode<Data>>> ResetVector(){
+            Vector<Box<LLNode<Data>>> vec = new Vector<>(Size());
+            ForwardIterator<Box<LLNode<Data>>> iter = FRefIterator();
+            while (iter.IsValid()) {
+                vec.SetAt(iter.DataNNext(), Natural.Of(++cur_pos));
+            }
+            return vec;
 		}
+
 	};
   }
 
-  public MutableForwardIterator<Box<LLNode<Data>>> FRefIterator(){ return ListFRefIterator();}
-  public MutableBackwardIterator<Box<LLNode<Data>>> BRefIterator(){ return ListBRefIterator();}
+  protected MutableForwardIterator<Box<LLNode<Data>>> FRefIterator(){ return ListFRefIterator();}
+  protected MutableBackwardIterator<Box<LLNode<Data>>> BRefIterator(){ return ListBRefIterator();}
 
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */
@@ -165,9 +177,9 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
   /* Override specific member functions from IterableContainer                */
   /* ************************************************************************ */
 
-  protected MutableForwardIterator<Data> ListFIterator(){
+  public MutableForwardIterator<Data> ListFIterator(){
 	return new MutableForwardIterator<Data>() {
-		Box<LLNode<Data>> cur_nod = headref;
+		protected Box<LLNode<Data>> cur_nod = headref;
 
 		@Override
 		public Data DataNNext() {
@@ -199,39 +211,34 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 	};
   }
 
-  protected MutableBackwardIterator<Data> ListBIterator(){
+  public MutableBackwardIterator<Data> ListBIterator(){
 	return new MutableBackwardIterator<Data>() {
-		Box<LLNode<Data>> cur_nod = tailref;
-		long cur_pos = Size().ToLong() -1;
+		protected MutableBackwardIterator<Box<LLNode<Data>>> iter = BRefIterator();
 
 		@Override
 		public Data DataNPrev() {
 		  if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
-		  Data data = GetAt(Natural.Of(cur_pos));
-		  cur_pos--;
-	      return data;
+		  return iter.DataNPrev().Get().dat;
 		}
 
 		@Override
 		public void SetCurrent(Data new_cur) {
+		  if(new_cur == null) return;
 		  if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
-		  cur_nod = GetNodeAt(Natural.Of(cur_pos));
-		  cur_nod.Get().Set(new_cur);
+		  iter.GetCurrent().Get().Set(new_cur);
 		}
 
 		@Override
 		public boolean IsValid() {
-			return  cur_pos >=  0 && IsInBound(Natural.Of(cur_pos));
+			return iter.IsValid();
 		}
 
 		@Override
-		public void Reset() { cur_pos = Size().ToLong() -1; }
+		public void Reset() { iter.Reset(); }
 
 		@Override
 		public Data GetCurrent() {
-		  if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
-		  cur_nod = GetNodeAt(Natural.Of(cur_pos));
-		  return cur_nod.Get().dat;
+			return iter.GetCurrent().Get().dat;
 		}
 	};
   }
@@ -267,7 +274,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 	FIterator().ForEachForward(cur_dat ->{
 		if(count.ToLong() >= from.ToLong()) sub.Insert(cur_dat);
 		count.Increment();
-		return (count.ToLong() >= to.ToLong());
+		return (count.ToLong() > to.ToLong());
 	});
 	return sub;
   }
@@ -324,19 +331,29 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
 	Box<LLNode<Data>> prev = headref;
 	Box<LLNode<Data>> cur_node = prev.Get().GetNext();
-	while(func.Apply(prev.Get().dat)){ //Head Case :
+	while(!func.Apply(prev.Get().dat)){ //Head Case :
+
+		if(cur_node.Get() == null){ // <- Nobody Respect The Filter Case :
+			headref.Set(null);
+			tailref.Set(null);
+			size.Assign(0);
+			return !old_size.equals(Size());
+		}
+
 		prev = cur_node;
 		cur_node = prev.Get().GetNext();
 		headref.Set(prev.Get());
+		size.Decrement();
 	}
 
-	while(cur_node != null){
-		if(func.Apply(cur_node.Get().dat)){
+	while(cur_node.Get() != null){
+		if(!func.Apply(cur_node.Get().dat)){
 			if(cur_node.equals(tailref)){ //Tail Case :
 				tailref.Set(prev.Get());
 				tailref.Get().SetNext(null);
 			}
 			else prev.Get().SetNext(cur_node.Get().GetNext().Get()); // <- Normal Case
+			size.Decrement();
 		}
 		else prev = cur_node;
 		cur_node = cur_node.Get().GetNext();

@@ -41,14 +41,13 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
         return FoldForward( (cur_dat,acc) -> {
            if( (dat == null && cur_dat == null) || (cur_dat != null && cur_dat.equals(dat))) return acc.Increment();
            return acc;
-        }
-        , new Natural(0));
+        } , new Natural(0));
     }
 
     default public boolean IsEqual(TraversableContainer<?,Data> cont){
         if(cont == null || cont.Size().ToLong() != Size().ToLong()) return false;
 
-        return !TraverseForward(cur_dat -> {
+        return TraverseForward(cur_dat -> {
            return (this.Multiplicity(cur_dat).ToLong() == cont.Multiplicity(cur_dat).ToLong());
         });
     }
