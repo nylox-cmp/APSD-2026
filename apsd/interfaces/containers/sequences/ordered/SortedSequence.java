@@ -5,7 +5,7 @@ import apsd.classes.utilities.Natural;
 import apsd.interfaces.containers.base.ordered.SortedIterableContainer;
 
 /** Interface: OrderedSequence & SortedIterableContainer. */
-public interface SortedSequence<T extends SortedSequence<T, Data>, Data extends Comparable<Data>> extends OrderedSequence<T, Data>, SortedIterableContainer<T, Data> {
+public interface SortedSequence<T extends SortedSequence<T, Data>, Data extends Comparable<? super Data>> extends OrderedSequence<T, Data>, SortedIterableContainer<T, Data> {
   // Must extend OrderedSequence and SortedIterableContainer.
   // T must have a recursive bound.
   // Data must extend Comparable.

@@ -6,7 +6,7 @@ import apsd.interfaces.containers.iterators.ForwardIterator;
 import apsd.interfaces.containers.sequences.Sequence;
 
 /** Interface: Sequence & OrderedIterableContainer. */
-public interface OrderedSequence<T extends OrderedSequence<T, Data>, Data extends Comparable<Data>> extends OrderedIterableContainer<T, Data>,Sequence<T, Data> {
+public interface OrderedSequence<T extends OrderedSequence<T, Data>, Data extends Comparable<? super Data>> extends OrderedIterableContainer<T, Data>,Sequence<T, Data> {
   // Must extend Sequence and OrderedIterableContainer.
   // T must have a recursive bound.
   // Data must extend Comparable.

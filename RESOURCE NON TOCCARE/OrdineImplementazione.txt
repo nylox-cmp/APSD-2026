@@ -19,5 +19,5 @@
 15) classes/containers/collections/concretecollections/ (VSortedChain & LLSortedChain) **X**
 16) Test su concretecollections (VSortedChain & LLSortedChain) **@**
 
-15) classes/containers/collections/abstractcollections/
-16) Test su abstractcollections (slide 17)
+15) classes/containers/collections/abstractcollections/ **X**
+16) Test su abstractcollections (slide 17) **@**

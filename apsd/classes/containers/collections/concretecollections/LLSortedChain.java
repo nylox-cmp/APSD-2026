@@ -10,7 +10,7 @@ import apsd.interfaces.containers.iterators.ForwardIterator;
 
 
 /** Object: Concrete sorted chain implementation on linked-list. */
-public class LLSortedChain<Data extends Comparable<Data>> extends LLChainBase<LLSortedChain<Data>,Data> implements SortedTraversableContainer<LLSortedChain<Data>,Data> {
+public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChainBase<LLSortedChain<Data>,Data> implements SortedTraversableContainer<LLSortedChain<Data>,Data> {
   // Must extend LLChainBase.
   // Must implement SortedChain.
   // Data must extend Comparable.

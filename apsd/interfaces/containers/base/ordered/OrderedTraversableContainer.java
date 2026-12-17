@@ -4,7 +4,7 @@ import apsd.classes.utilities.Box;
 import apsd.interfaces.containers.base.TraversableContainer;
 
 /** Interface: OrderedContainer & TraversableContainer. */
-public interface OrderedTraversableContainer<T extends OrderedTraversableContainer<T,Data>, Data extends Comparable<Data>>  extends OrderedContainer<T,Data>,TraversableContainer<T,Data> {
+public interface OrderedTraversableContainer<T extends OrderedTraversableContainer<T,Data>, Data extends Comparable<? super Data>>  extends OrderedContainer<T,Data>,TraversableContainer<T,Data> {
   // Must extend OrderedContainer and TraversableContainer.
   // T must have a recursive bound.
   // Data must extend Comparable.

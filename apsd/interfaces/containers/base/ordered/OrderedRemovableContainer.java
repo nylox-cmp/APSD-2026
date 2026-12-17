@@ -4,7 +4,7 @@ import apsd.interfaces.containers.base.RemovableContainer;
 
 
 /** Interface: OrderedContainer & RemovableContainer. */
-public interface OrderedRemovableContainer<T extends OrderedRemovableContainer<T,Data>, Data extends Comparable<Data>> extends OrderedContainer<T,Data>,RemovableContainer<T,Data> {
+public interface OrderedRemovableContainer<T extends OrderedRemovableContainer<T,Data>, Data extends Comparable<? super Data>> extends OrderedContainer<T,Data>,RemovableContainer<T,Data> {
   // Must extend OrderedContainer and RemovableContainer.
   // T must have a recursive bound.
   // Data must extend Comparable.
