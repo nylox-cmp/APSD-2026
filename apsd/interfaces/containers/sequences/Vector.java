@@ -13,8 +13,8 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
 
   default public void ShiftRight(Natural begin,Natural end,Natural num){
     if(begin == null || end == null || num == null) throw new NullPointerException("Natural cant be null");
-  	ExcIfOutOfBound(begin);
-  	ExcIfOutOfBound(end);
+  	//ExcIfOutOfBound(begin);
+  	//ExcIfOutOfBound(end);
   	if (begin.ToLong() > end.ToLong()) throw new IndexOutOfBoundsException("begin must not be greater than end");
 
     long rd = end.ToLong();
@@ -33,8 +33,8 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
 
   default public void ShiftLeft(Natural begin,Natural end,Natural num){
   	if(begin == null || end == null || num == null) throw new NullPointerException("Natural cant be null");
-  	ExcIfOutOfBound(begin);
-  	ExcIfOutOfBound(end);
+  	//ExcIfOutOfBound(begin);
+  	//ExcIfOutOfBound(end);
   	if (begin.ToLong() > end.ToLong()) throw new IndexOutOfBoundsException("begin must not be greater than end");
 
 	long rd = begin.ToLong();

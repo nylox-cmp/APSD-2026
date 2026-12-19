@@ -52,21 +52,22 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
     return iter.GetCurrent();
   }
 
-  default public Data GetFirst(){ return GetAt(Natural.ZERO); }
+  default public Data GetFirst(){
+    return GetAt(Natural.ZERO);
+  }
 
   default public Data GetLast(){
-   if (IsEmpty()) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
-   return GetAt(Natural.Of(Size().ToLong() -1));
-   }
+     return GetAt(IsEmpty() ? Natural.ZERO : Size().Decrement());
+  }
 
       /* ************************************************************************ */
       /* Index Verification Operation                                             */
       /* ************************************************************************ */
 
   default public boolean IsInBound(Natural idx){
-        if(idx == null) throw new NullPointerException("Natural cant be null");
-        if(idx.ToLong() >= Size().ToLong()) return  false;
-        return true;
+    if(idx == null) throw new NullPointerException("Natural cant be null");
+    if(idx.ToLong() >= Size().ToLong()) return  false;
+    return true;
   }
 
   default public long ExcIfOutOfBound(Natural num) {

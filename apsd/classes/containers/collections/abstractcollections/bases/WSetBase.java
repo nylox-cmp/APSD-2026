@@ -24,7 +24,7 @@ abstract public class WSetBase<T extends WSetBase<T,Data,Chn>, Data, Chn extends
   public WSetBase() { ChainAlloc(); }
 
   public WSetBase(TraversableContainer<?, Data> con){
-  	super();
+  	ChainAlloc();
 	AllInserted(con);
   }
 
@@ -77,12 +77,14 @@ abstract public class WSetBase<T extends WSetBase<T,Data,Chn>, Data, Chn extends
 
     @Override
     public boolean Filter(Predicate<Data> func) {
+        if(func == null) return false;
         return chn.Filter(func);
     }
 
     // Intersection
     @Override
     public void Intersection(Collection<?, Data> collection) {
+        if(collection == null) return;
         chn.Intersection(collection);
     }
 }

@@ -35,12 +35,7 @@ public interface Set<T extends Set<T,Data>, Data> extends Collection<T,Data> {
   @Override
   default public void Intersection(Collection<?,Data> collection){
 	if(collection == null) return;
-
-	ForwardIterator<Data> iter = FIterator();
-	while(iter.IsValid()){
-		Data data = iter.DataNNext();
-		if(!collection.Exists(data)) Remove(data);
-	}
+	Filter(cur_dat -> collection.Exists(cur_dat));
   }
 
 }

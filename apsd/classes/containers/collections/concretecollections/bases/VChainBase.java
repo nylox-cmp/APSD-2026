@@ -82,13 +82,23 @@ abstract public class VChainBase<T extends VChainBase<T,Data>, Data>  implements
 
   @Override
   public boolean Filter(Predicate<Data> func){
-  	if(func == null) return false;
-  	Natural old_size = Size();
+    if (func == null) return false;
 
-  	for(long i = 0;i < Size().ToLong(); i++){
-		if(!func.Apply(GetAt(Natural.Of(i))) ) AtNRemove(Natural.Of(i));
-	}
-  	return !old_size.equals(Size());
+    long removed = 0;
+    MutableForwardIterator<Data> rdr = vec.FIterator();
+    MutableForwardIterator<Data> wrt = vec.FIterator();
+
+    while (rdr.IsValid()) {
+      Data dat = rdr.DataNNext();
+      if (func.Apply(dat)) {
+        wrt.SetCurrent(dat);
+        wrt.Next();
+        }
+        else removed++;
+    }
+
+    if (removed > 0) vec.Reduce(Natural.Of(removed));
+    return removed > 0;
   }
 
 }

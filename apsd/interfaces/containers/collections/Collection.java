@@ -57,13 +57,8 @@ public interface Collection<T extends Collection<T,Data>, Data> extends Clearabl
   }
 
   default public void Intersection(Collection<?,Data> collection){
-  	if(collection == null) return;
-
-	ForwardIterator<Data> iter = FIterator();
-	while(iter.IsValid()){
-		Data data = iter.DataNNext();
-		if(collection.Multiplicity(data).ToLong() == 0) RemoveOccurrences(data);
-	}
+    if(collection == null) return;
+	Filter(cur_dat -> Multiplicity(cur_dat).compareTo(collection.Multiplicity(cur_dat)) <= 0);
   }
 
   /* ************************************************************************ */
@@ -71,7 +66,7 @@ public interface Collection<T extends Collection<T,Data>, Data> extends Clearabl
   /* ************************************************************************ */
 
   default public void Clear(){
-   Filter(dat -> false);
+   AllRemoved(this);
   }
 
 }

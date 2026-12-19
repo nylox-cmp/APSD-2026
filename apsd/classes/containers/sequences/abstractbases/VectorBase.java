@@ -67,21 +67,20 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
   /* Override specific member functions from IterableContainer                */
   /* ************************************************************************ */
 
-  public MutableForwardIterator<Data> FIterator(){ return VectorFIterator(); }
-  public MutableBackwardIterator<Data> BIterator(){ return VectorBIterator();}
+  public MutableForwardIterator<Data> FIterator(){ return  new VectorFIterator(); }
+  public MutableBackwardIterator<Data> BIterator(){ return new VectorBIterator();}
 
     /* ************************************************************************ */
     /* Vector Iteretor                                                          */
     /* ************************************************************************ */
 
-  protected MutableForwardIterator<Data> VectorFIterator(){
-    return new MutableForwardIterator<Data>() {
+   protected class VectorFIterator implements MutableForwardIterator<Data>{
       protected long cur = 0L;
 
       @Override
       public Data DataNNext() {
         if(!IsValid()) throw new IllegalStateException("Iterator out of bound");
-        Data data =  GetAt(Natural.Of(cur));
+        Data data = GetAt(Natural.Of(cur));
         cur++;
         return data;
       }
@@ -107,10 +106,9 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
       public void Reset() { cur = 0L; }
 
    };
-  }
 
-  protected MutableBackwardIterator<Data> VectorBIterator(){
-  return new MutableBackwardIterator<Data>() {
+
+   protected class VectorBIterator implements MutableBackwardIterator<Data> {
       protected long cur = Size().ToLong() - 1;
 
       @Override
@@ -142,7 +140,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
       public void Reset() { cur = Size().ToLong() - 1; }
 
     };
-  }
+
 
   /* ************************************************************************ */
   /* Override specific member functions from Sequence                         */

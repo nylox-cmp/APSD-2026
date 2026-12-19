@@ -72,50 +72,70 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T,Data>, D
   /* Specific member functions of Vector                                      */
   /* ************************************************************************ */
 
+
   @Override
   public void ShiftLeft(Natural pos, Natural num) {
-    if (pos == null || num == null) throw new NullPointerException("Natural cannot be null!");
-    System.out.println(pos.ToLong() + " " + num.ToLong());
+    if (num.IsZero()) return;
 
-    long idx = pos.ToLong();
-    long len = num.ToLong();
+    long lpos = pos.ToLong();
+    long step = num.ToLong();
     long size = Size().ToLong();
 
-    if (len > idx) len = idx;
-
-    if (idx < size - idx) {
-      long wr = idx - 1;
-      long rd = wr - len;
-      for (; 0 <= rd; rd--, wr--) {
-        Natural natrdr = Natural.Of(rd);
-        SetAt(GetAt(natrdr), Natural.Of(wr));
-      }
-      start = (start + num.ToLong()) % arr.length;
-      System.out.println(Natural.Of(len).ToLong() + " " + Natural.Of(idx + len).ToLong() + " " + Natural.Of(len).ToLong());
-      for (wr = size - len; wr < size; wr++) {
-        SetAt(null, Natural.Of(wr));
-      }
+    if (lpos >= size | step >= size | lpos > step && lpos - step >= size - lpos) {
+       super.ShiftLeft(pos, num);
+       return;
     }
-    else super.ShiftLeft(pos, num);
+
+    long new_start = (start + step + arr.length) % arr.length;
+    long count = Math.max(0L, lpos - step);
+    long rd = (start + count - 1 + arr.length) % arr.length;
+    long wr = (new_start + count - 1 + arr.length) % arr.length;
+
+    for (long i = 0; i < count; i++) {
+      arr[(int) wr] = arr[(int) rd];
+      rd = (rd - 1 + arr.length) % arr.length;
+      wr = (wr - 1 + arr.length) % arr.length;
+    }
+
+    start = new_start;
+    wr = (start - step + size) % arr.length;
+
+    for (long i = 0; i < step; i++) {
+      arr[(int) wr] = null;
+      wr = (wr + 1) % arr.length;
+    }
+
   }
 
   @Override
   public void ShiftRight(Natural pos, Natural num) {
-    if (pos == null || num == null) throw new NullPointerException("Natural cannot be null!");
-    System.out.println(pos.ToLong() + " " + num.ToLong());
+    if (num.IsZero()) return;
 
-    long idx = pos.ToLong();
-    long len = num.ToLong();
+    long lpos = pos.ToLong();
+    long step = num.ToLong();
     long size = Size().ToLong();
 
-    if (len > size) len = size;
-
-    if(idx < size - idx) {
-      start = (arr.length + start - len) % arr.length;
-      System.out.println(Natural.Of(len).ToLong() + " " + Natural.Of(idx + len).ToLong() + " " + Natural.Of(len).ToLong());
-      super.ShiftRight(Natural.Of(len), Natural.Of(idx + len), Natural.Of(len));
+    if (lpos >= size | step >= size - lpos | lpos >= size - lpos - step) {
+      super.ShiftRight(pos, num);
+      return;
     }
-    else super.ShiftRight(pos, num);
+
+    long new_start = (start - step + arr.length) % arr.length;
+    long rd = start;
+    long wr = new_start;
+
+    for (long i = 0; i < lpos; i++) {
+      arr[(int) wr] = arr[(int) rd];
+      rd = (rd + 1) % arr.length;
+      wr = (wr + 1) % arr.length;
+    }
+
+    while (wr != rd) {
+      arr[(int) wr] = null;
+      wr = (wr + 1) % arr.length;
+    }
+
+    start = new_start;
   }
 
 }

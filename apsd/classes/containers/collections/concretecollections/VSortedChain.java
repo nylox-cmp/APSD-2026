@@ -6,7 +6,7 @@ import apsd.classes.containers.collections.concretecollections.bases.VChainBase;
 import apsd.interfaces.containers.collections.ordered.SortedChain;
 
 /** Object: Concrete set implementation via (dynamic circular) vector. */
-public class VSortedChain<Data extends Comparable<? super Data>>  extends VChainBase<VSortedChain<Data>,Data> implements SortedChain<VSortedChain<Data>, Data> {
+public class VSortedChain<Data extends Comparable<? super Data>> extends VChainBase<VSortedChain<Data>, Data> implements SortedChain<VSortedChain<Data>, Data>  {
   // Must extend VChainBase.
   // Must implement SortedChain.
   // Data must extend Comparable.
@@ -62,9 +62,10 @@ public class VSortedChain<Data extends Comparable<? super Data>>  extends VChain
 
     long start = (prev == null) ? prev.ToLong() + 1 : 0L;
     long end = (next == null) ? next.ToLong() : Size().ToLong();
+    long count = end - start;
 
-    vec.ShiftLeft(Natural.Of(end),Natural.Of(end - start));
-    vec.Reduce(Natural.Of(end - start));
+    if(end < Size().ToLong()) vec.ShiftLeft(Natural.Of(end),Natural.Of(count));
+    vec.Reduce(Natural.Of(count));
   }
 
 }

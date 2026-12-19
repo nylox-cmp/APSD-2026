@@ -33,8 +33,8 @@ public class LLList<Data> extends LLChainBase<LLList<Data>,Data> implements List
   /* Override specific member functions from MutableIterableContainer         */
   /* ************************************************************************ */
 
-  public MutableForwardIterator<Data> FIterator(){ return ListFIterator(); }
-  public MutableBackwardIterator<Data> BIterator(){ return ListBIterator(); }
+  public MutableForwardIterator<Data> FIterator(){ return new ListFIterator(); }
+  public MutableBackwardIterator<Data> BIterator(){ return new ListBIterator(); }
 
   /* ************************************************************************ */
   /* Override specific member functions from MutableSequence                  */

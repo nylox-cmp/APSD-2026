@@ -31,7 +31,7 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Vector<T,
     ExcIfOutOfBound(idx);
     Data data = GetAt(idx);
 
-    if(IsInBound(Natural.Of(idx.ToLong() + 1))) ShiftLeft(Natural.Of(idx.ToLong() + 1),Natural.ONE);
+    if(IsInBound(idx.Increment())) ShiftLeft(idx.Increment(),Natural.ONE);
     Reduce(Natural.ONE);
     return data;
   }
@@ -48,17 +48,7 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Vector<T,
 
   @Override
   default public T SubSequence(Natural from, Natural to) {
-    if(from == null || to == null)throw new NullPointerException("Natural cant be null");
-
-    long start = ExcIfOutOfBound(from);
-    long end   = ExcIfOutOfBound(to);
-    if (start > end) throw new IndexOutOfBoundsException("from (" + start + ") > to (" + end + ")");
-
-	T sub = Empty();
-    for(long i = start; i <= end; i++) {
-      sub.InsertLast(GetAt(Natural.Of(i)));
-    }
-    return sub;
+    return InsertableAtSequence.super.SubSequence(from,to);
   }
 
 }

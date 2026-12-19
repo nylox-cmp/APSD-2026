@@ -59,7 +59,7 @@ abstract public class WOrderedSetBase<T extends WOrderedSetBase<T,Data,Chn>, Dat
     }
 
     public Data Predecessor(Data data) {
-      if (data != null) return null;
+      if (data == null) return null;
       return chn.Predecessor(data);
     }
 

@@ -7,7 +7,7 @@ import apsd.classes.containers.collections.concretecollections.VList;
 import apsd.interfaces.containers.collections.Chain;
 
 /** Object: Wrapper set implementation via chain. */
-public class WSet<Data> extends WSetBase<WSet<Data>,Data,Chain<?,Data>>{
+public class WSet<Data> extends WSetBase<WSet<Data>, Data, Chain<?,Data>>{
   // Must extend WSetBase.
 
   /* ************************************************************************ */

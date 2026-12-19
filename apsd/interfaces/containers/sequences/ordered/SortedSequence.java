@@ -22,8 +22,15 @@ public interface SortedSequence<T extends SortedSequence<T, Data>, Data extends 
   /* Override specific member functions from OrderedContainer                 */
   /* ************************************************************************ */
 
-  default public Data Min(){ return GetFirst();}
-  default public Data Max(){ return GetLast(); }
+  default public Data Min(){
+    if(IsEmpty()) return null;
+    return GetFirst();
+  }
+
+  default public Data Max(){
+    if(IsEmpty()) return null;
+    return GetLast();
+  }
 
   default public Data Predecessor(Data data){
     Natural pos = SearchPredecessor(data);
@@ -44,17 +51,16 @@ public interface SortedSequence<T extends SortedSequence<T, Data>, Data extends 
   default public Natural Search(Data data){
     if(data == null) return null;
 
-    long low = 0L, high = Size().ToLong() -1;
-    int result = 0;
+    long low = 0L, high = Size().ToLong();
 
-    while(low <= high){
-      long mid = low + (high - low) / 2;
+    while(low < high){
+      long mid = low + (high - low) / 2L;
       Data cur_dat = GetAt(Natural.Of(mid));
-      result = data.compareTo(cur_dat);
+      int result = cur_dat.compareTo(data);
 
       if(result == 0) return Natural.Of(mid);
-      if(result < 0) low = mid - 1;
-      if(result > 0) high = mid + 1;
+      if(result > 0) high = mid;
+      else low = mid + 1L;
     }
 
     return null;
@@ -67,47 +73,41 @@ public interface SortedSequence<T extends SortedSequence<T, Data>, Data extends 
   default public Natural SearchPredecessor(Data data){
     if(data == null) return null;
 
-    long low = 0L, high = Size().ToLong() -1;
-    int result = 0;
-    Natural pred = null;
+    long low = 0L, high = Size().ToLong();
+    Long pred = null;
 
-    while(low <= high){
-       long mid = low + (high - low) / 2;
-       Data cur_dat = GetAt(Natural.Of(mid));
-       result = data.compareTo(cur_dat);
+    while(low < high){
+      long mid = low + (high - low) / 2L;
+      Data cur_dat = GetAt(Natural.Of(mid));
 
-      if(result < 0){
-        pred = Natural.Of(mid);
-        low = mid + 1;
+      if(cur_dat.compareTo(data) < 0){
+        pred = mid;
+        low = mid + 1L;
       }
       else high = mid;
     }
 
-    return pred;
+    return pred == null ? null : Natural.Of(pred);
   }
 
   default public Natural SearchSuccessor(Data data){
     if(data == null) return null;
 
-    long low = 0L, high = Size().ToLong() -1;
-    int result = 0;
-    Natural succ = null;
+    long low = 0L, high = Size().ToLong();
+    Long succ = null;
 
-    while(low <= high){
-       long mid = low + (high - low) / 2;
+    while(low < high){
+       long mid = low + (high - low) / 2L;
        Data cur_dat = GetAt(Natural.Of(mid));
-       result = data.compareTo(cur_dat);
 
-      if(result < 0){
-        low = mid + 1;
-      }
-      else{
-        succ = Natural.Of(mid);
+      if(cur_dat.compareTo(data) > 0){
+        succ = mid;
         high = mid;
       }
+      else low = mid + 1L;
     }
 
-    return succ;
+    return succ == null ? null : Natural.Of(succ);
   }
 
 }
