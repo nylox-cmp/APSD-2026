@@ -23,8 +23,8 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T,Da
   public DynCircularVectorBase(Natural inicapacity){ super(inicapacity); }
 
   public DynCircularVectorBase(TraversableContainer<?, Data> con){
-  super(con);
-  size = con.Size().ToLong();
+    super(con);
+    if(con != null) size = con.Size().ToLong();
   }
 
   /* ************************************************************************ */

@@ -22,8 +22,8 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T,Data>,
 
   public DynLinearVectorBase(TraversableContainer<?, Data> con){
 	  super(con);
-	  size = con.Size().ToLong();
-   }
+	  if(con != null) size = con.Size().ToLong();
+  }
 
   /* ************************************************************************ */
   /* Specific member functions of DynLinearVectorBase                         */
