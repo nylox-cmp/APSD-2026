@@ -34,12 +34,12 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
     if(sequence == null || Size().ToLong()  != sequence.Size().ToLong()) return false;
 
     ForwardIterator<Data> iter = FIterator();
-    ForwardIterator<Data> seq_iter = FIterator();
+    ForwardIterator<Data> seq_iter = sequence.FIterator();
 
     while(iter.IsValid() && seq_iter.IsValid()){
       Data d1 = iter.DataNNext();
       Data d2 = seq_iter.DataNNext();
-      if( d1 == null ? d2 != null : !d1.equals(d2) ) return false;
+      if(d1 == null ? d2 != null : !d1.equals(d2) ) return false;
     }
     return true;
   }

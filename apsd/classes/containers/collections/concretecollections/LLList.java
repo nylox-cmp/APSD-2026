@@ -60,6 +60,7 @@ public class LLList<Data> extends LLChainBase<LLList<Data>,Data> implements List
   /* ************************************************************************ */
 
   public void InsertAt(Data data,Natural idx){
+  	if (data == null) return;
     if(idx == null) throw new NullPointerException("Natural cant be null");
     if(idx.ToLong() > Size().ToLong()) throw new IndexOutOfBoundsException("Index out of bounds: " + idx + "; Size: " + Size() + "!");
   	LLNode<Data> new_node = new LLNode<>(data);

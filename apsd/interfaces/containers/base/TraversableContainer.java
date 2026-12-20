@@ -48,7 +48,7 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
         if(cont == null || cont.Size().ToLong() != Size().ToLong()) return false;
 
         return TraverseForward(cur_dat -> {
-           return (this.Multiplicity(cur_dat).ToLong() == cont.Multiplicity(cur_dat).ToLong());
+           return (this.Multiplicity(cur_dat).compareTo(cont.Multiplicity(cur_dat)) != 0);
         });
     }
 
