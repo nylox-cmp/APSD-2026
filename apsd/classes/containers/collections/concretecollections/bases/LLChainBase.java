@@ -161,7 +161,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
     return FRefIterator().ForEachForward(cur_nod -> {
     LLNode<Data> node = cur_nod.Get();
 
-     if(node.Get().equals(data)) {
+     if(node.Get() != null && node.Get().equals(data)) {
        cur_nod.Set(node.GetNext().Get());
        if (tailref.Get() == node) { tailref.Set(prev.Get()); }
         size.Decrement();

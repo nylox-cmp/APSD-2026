@@ -27,7 +27,10 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
    }
 
   public VectorBase(TraversableContainer<?, Data> con){
-    if(con == null) return;
+    if(con == null){
+        ArrayAlloc(Natural.ZERO);
+        return;
+    }
     ArrayAlloc(con.Size());
     final Box<Natural> count = new Box<>(Natural.ZERO);
 
