@@ -322,7 +322,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
   @Override
   public boolean Filter(Predicate<Data> func){
-	if(func == null) return false;
+	if(func == null || IsEmpty()) return false;
 	Natural old_size = Size();
 
 	Box<LLNode<Data>> prev = headref;

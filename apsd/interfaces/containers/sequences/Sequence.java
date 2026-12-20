@@ -33,8 +33,13 @@ public interface Sequence<T extends Sequence<T,Data> , Data> extends IterableCon
   default public boolean IsEqual(Sequence<?,Data> sequence){
     if(sequence == null || Size().ToLong()  != sequence.Size().ToLong()) return false;
 
-    for(long i = 0;i < Size().ToLong(); i++){
-      if(sequence.GetAt(Natural.Of(i)) != GetAt(Natural.Of(i))) return false;
+    ForwardIterator<Data> iter = FIterator();
+    ForwardIterator<Data> seq_iter = FIterator();
+
+    while(iter.IsValid() && seq_iter.IsValid()){
+      Data d1 = iter.DataNNext();
+      Data d2 = iter.DataNNext();
+      if( d1 == null ? d2 != null : !d1.equals(d2) ) return false;
     }
     return true;
   }

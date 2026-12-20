@@ -16,16 +16,16 @@ public interface OrderedSequence<T extends OrderedSequence<T, Data>, Data extend
   /* ************************************************************************ */
 
   default public Natural SearchPredecessor(Data data){
-  	if(IsEmpty()) return null;
+  	if(data == null || IsEmpty()) return null;
   	ForwardIterator<Data> iter = FIterator();
-  	Data pred = null;
+  	Data prev = null;
   	Natural pos = null;
 
   	for(long i = 0;i < Size().ToLong();i++){
 		  Data cur_dat = iter.DataNNext();
-		  if((pred == null) || (cur_dat != null && cur_dat.compareTo(pred) > 0 && data.compareTo(cur_dat) < 0)){
-			  pred = cur_dat;
-			  pos = Natural.Of(i);
+		  if((cur_dat != null && cur_dat.compareTo(data) < 0) && (prev == null || cur_dat.compareTo(prev) > 0)){
+		    prev = cur_dat;
+			pos = Natural.Of(i);
 		}
 	}
 
@@ -33,15 +33,15 @@ public interface OrderedSequence<T extends OrderedSequence<T, Data>, Data extend
   }
 
   default public Natural SearchSuccessor(Data data){
-  	if(IsEmpty()) return null;
+  	if(data == null || IsEmpty()) return null;
 	ForwardIterator<Data> iter = FIterator();
-	Data suc = null;
+	Data succ = null;
   	Natural pos = null;
 
   	for(long i = 0;i < Size().ToLong();i++){
 		  Data cur_dat = iter.DataNNext();
-		  if((suc == null) || (suc != null && cur_dat.compareTo(suc) < 0 && data.compareTo(cur_dat) > 0)){
-			  suc = cur_dat;
+		  if((cur_dat == null && cur_dat.compareTo(data) > 0) || (succ == null || cur_dat.compareTo(succ) < 0)){
+			  succ = cur_dat;
 			  pos = Natural.Of(i);
 		}
 	}
