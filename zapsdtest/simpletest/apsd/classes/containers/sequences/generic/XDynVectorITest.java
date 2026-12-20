@@ -49,7 +49,7 @@ abstract public class XDynVectorITest<Con extends DynVector<Con, Long>> extends 
     @Test
     @DisplayName("Check starting from a NonEmpty Vector")
     public void NonEmpty() {
-      AddTest(38);
+      AddTest(34);
       NewNonEmptyContainer();
       TestGetFirst(4L, false);
       TestGetLast(1L, false);

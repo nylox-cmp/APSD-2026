@@ -55,16 +55,18 @@ public class VSortedChain<Data extends Comparable<? super Data>> extends VChainB
     return true;
   }
 
-  public void RemoveOccurrences(Data data){
-    if(data == null) return;
+  public void RemoveOccurrences(Data data) {
+    if (data == null) return;
+
     Natural prev = SearchPredecessor(data);
-    Natural next  = SearchSuccessor(data);
+    Natural next = SearchSuccessor(data);
 
-    long start = (prev == null) ? prev.ToLong() + 1 : 0L;
-    long end = (next == null) ? next.ToLong() : Size().ToLong();
+    long start = (prev == null) ? 0L : prev.ToLong() + 1;
+    long end = (next == null) ? Size().ToLong() : next.ToLong();
+
     long count = end - start;
-
-    if(end < Size().ToLong()) vec.ShiftLeft(Natural.Of(end),Natural.Of(count));
+    if (count <= 0) return;
+    if (end < Size().ToLong()) vec.ShiftLeft(Natural.Of(end), Natural.Of(count));
     vec.Reduce(Natural.Of(count));
   }
 

@@ -27,7 +27,6 @@ public interface OrderedTraversableContainer<T extends OrderedTraversableContain
 	},(Data) null);
   }
 
-  //TODO puo restituire null se non lo trova  data = 0  [1,3,4] return 1
   default public Data Predecessor(Data data){
   	return FoldForward((value,prev) -> {
   	  if(value == null || value.compareTo(data) >= 0) return prev;

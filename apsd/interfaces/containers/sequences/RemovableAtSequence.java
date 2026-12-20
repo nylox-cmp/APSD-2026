@@ -25,16 +25,16 @@ public interface RemovableAtSequence<T extends RemovableAtSequence<T, Data>, Dat
 
   default public void RemoveFirst(){ RemoveAt(Natural.ZERO);}
 
-  default public void RemoveLast(){
-    if(IsEmpty()) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
-    RemoveAt(Natural.Of(Size().ToLong() -1));
+  default public void RemoveLast() {
+	  RemoveAt(IsEmpty() ? Natural.ZERO : Size().Decrement());
   }
 
   default public Data FirstNRemove(){ return AtNRemove(Natural.ZERO);}
 
   default public Data LastNRemove(){
-     if(IsEmpty()) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");
-     return  AtNRemove(Natural.Of(Size().ToLong() -1));
+     Data data = GetLast();
+     RemoveLast();
+     return data;
   }
 
   /* ************************************************************************ */

@@ -13,40 +13,40 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
 
   default public void ShiftRight(Natural begin,Natural end,Natural num){
     if(begin == null || end == null || num == null) throw new NullPointerException("Natural cant be null");
-  	//ExcIfOutOfBound(begin);
-  	//ExcIfOutOfBound(end);
-  	if (begin.ToLong() > end.ToLong()) throw new IndexOutOfBoundsException("begin must not be greater than end");
+  	ExcIfOutOfBound(begin);
+  	ExcIfOutOfBound(end);
+  	if (begin.ToLong() > end.ToLong()) return;
 
     long rd = end.ToLong();
 	long wr = end.ToLong() + num.ToLong();
 
 	while(rd >= begin.ToLong()){
-		if(IsInBound(Natural.Of(wr))) SetAt(GetAt(Natural.Of(rd)),Natural.Of(wr));
+		if(rd >= 0 && IsInBound(Natural.Of(wr))) SetAt(GetAt(Natural.Of(rd)),Natural.Of(wr));
 		rd--;
 		wr--;
 	}
 	while(wr >= begin.ToLong()){
-		if(IsInBound(Natural.Of(wr))) SetAt(null,Natural.Of(wr));
+		if(wr >= 0 && IsInBound(Natural.Of(wr))) SetAt(null,Natural.Of(wr));
 		wr--;
 	}
   }
 
   default public void ShiftLeft(Natural begin,Natural end,Natural num){
   	if(begin == null || end == null || num == null) throw new NullPointerException("Natural cant be null");
-  	//ExcIfOutOfBound(begin);
-  	//ExcIfOutOfBound(end);
-  	if (begin.ToLong() > end.ToLong()) throw new IndexOutOfBoundsException("begin must not be greater than end");
+  	ExcIfOutOfBound(begin);
+  	ExcIfOutOfBound(end);
+  	if (begin.ToLong() > end.ToLong()) return;
 
 	long rd = begin.ToLong();
 	long wr = begin.ToLong() - num.ToLong();
 
 	while(rd <= end.ToLong()){
-		if(wr >= 0) SetAt(GetAt(Natural.Of(rd)),Natural.Of(wr));
+		if(wr >= 0 && IsInBound(Natural.Of(wr))) SetAt(GetAt(Natural.Of(rd)),Natural.Of(wr));
 		rd++;
 		wr++;
 	}
 	while(wr <= end.ToLong()){
-		SetAt(null,Natural.Of(wr));
+		if(wr >= 0 && IsInBound(Natural.Of(wr))) SetAt(null,Natural.Of(wr));
 		wr++;
 	}
   }
@@ -104,7 +104,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends MutableSequence
 
   	long start = ExcIfOutOfBound(from);
   	long end = ExcIfOutOfBound(to);
-  	if (start > end) throw new IndexOutOfBoundsException("from (" + start + ") > to (" + end + ")");
+  	if (start > end) return null;
 
   	T sub = Empty();
   	sub.Realloc(Natural.Of(end - start + 1));

@@ -112,7 +112,6 @@ abstract public class ContainerBaseTest<Con extends Container<Con>> implements C
       AddTest(4);
       NewEmptyContainer();
       TestEmpty();
-
       TestSize(0, false);
       TestIsEmpty(true, false);
       TestSizeIsEmptyConsistency();

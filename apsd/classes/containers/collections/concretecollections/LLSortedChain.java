@@ -7,14 +7,6 @@ import apsd.classes.utilities.Natural;
 import apsd.interfaces.containers.base.TraversableContainer;
 import apsd.interfaces.containers.collections.ordered.SortedChain;
 
-// import apsd.classes.containers.collections.concretecollections.bases.LLChainBase;
-// import apsd.classes.containers.collections.concretecollections.bases.LLNode;
-// import apsd.classes.utilities.Box;
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.TraversableContainer;
-// import apsd.interfaces.containers.collections.ordered.SortedChain;
-// import apsd.interfaces.containers.iterators.ForwardIterator;
-
 /** Object: Concrete sorted chain implementation on linked-list. */
 public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChainBase<LLSortedChain<Data>, Data> implements SortedChain<LLSortedChain<Data>, Data> {
   // Must extend LLChainBase.
@@ -42,104 +34,98 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
   /* Specific member functions of LLSortedChain                               */
   /* ************************************************************************ */
 
-  protected LLNode<Data> PredFind(Data dat) {
-    if (dat == null) return null;
+  protected LLNode<Data> PredFind(Data data) {
+    if (data == null) return null;
 
-    Box<LLNode<Data>> cur = headref;
+    Box<LLNode<Data>> cur_nod = headref;
     long length = size.ToLong();
-    LLNode<Data> pred = null;
+    LLNode<Data> prev = null;
 
     while (length > 0) {
       long mid = length / 2;
-      Box<LLNode<Data>> next = cur;
-
+      Box<LLNode<Data>> next = cur_nod;
       for (long i = 0; i < mid; i++) next = next.Get().GetNext();
 
       LLNode<Data> node = next.Get();
-      if (node.Get().compareTo(dat) < 0) {
-
-        pred = node;
-        cur = node.GetNext();
+      if (node.Get().compareTo(data) < 0) {
+        prev = node;
+        cur_nod = node.GetNext();
         length = length - mid - 1;
-
-      } else length = mid;
+      }
+      else length = mid;
     }
 
-    return pred;
+    return prev;
   }
 
-  protected LLNode<Data> PredPredFind(Data dat) {
-    if (dat == null) return null;
+  protected LLNode<Data> PredPredFind(Data data) {
+    if (data == null) return null;
 
-    Box<LLNode<Data>> cur = headref;
+    Box<LLNode<Data>> cur_nod = headref;
     long length = size.ToLong();
     LLNode<Data> prev = null;
-    LLNode<Data> predPred = null;
+    LLNode<Data> prevprev = null;
 
     while (length > 0) {
       long mid = length / 2;
-      LLNode<Data> prevNext = prev;
-      Box<LLNode<Data>> next = cur;
+      LLNode<Data> prev_next = prev;
+      Box<LLNode<Data>> next = cur_nod;
 
       for (long i = 0; i < mid; i++) {
-        prevNext = next.Get();
-        next = prevNext.GetNext();
+        prev_next = next.Get();
+        next = prev_next.GetNext();
       }
 
       LLNode<Data> node = next.Get();
-      if (node.Get().compareTo(dat) < 0) {
-
-        predPred = prevNext;
+      if (node.Get().compareTo(data) < 0) {
+        prevprev = prev_next;
         prev = node;
-        cur = node.GetNext();
+        cur_nod = node.GetNext();
         length = length - mid - 1;
-
-      } else length = mid;
+      }
+      else length = mid;
     }
 
-    return predPred;
+    return prevprev;
   }
 
-  protected LLNode<Data> PredSuccFind(Data dat) {
-    if (dat == null) return null;
+  protected LLNode<Data> PredSuccFind(Data data) {
+    if (data == null) return null;
 
-    Box<LLNode<Data>> cur = headref;
+    Box<LLNode<Data>> cur_nod = headref;
     long length = size.ToLong();
-    LLNode<Data> pred = null;
+    LLNode<Data> prev = null;
 
     while (length > 0) {
       long mid = length / 2;
-      Box<LLNode<Data>> next = cur;
-
+      Box<LLNode<Data>> next = cur_nod;
       for (long i = 0; i < mid; i++) next = next.Get().GetNext();
 
       LLNode<Data> node = next.Get();
-      if (node.Get().compareTo(dat) <= 0) {
-
-        pred = node;
-        cur = node.GetNext();
+      if (node.Get().compareTo(data) <= 0) {
+        prev = node;
+        cur_nod = node.GetNext();
         length = length - mid - 1;
-
-      } else length = mid;
-
+      }
+      else length = mid;
     }
 
-    return pred;
+    return prev;
   }
 
   /* ************************************************************************ */
   /* Override specific member functions from InsertableContainer              */
   /* ************************************************************************ */
 
-  public boolean Insert(Data dat) {
-    if (dat == null) return false;
+  public boolean Insert(Data data) {
+    if (data == null) return false;
 
-    LLNode<Data> pred = PredFind(dat);
-    Box<LLNode<Data>> cur = (pred == null ? headref : pred.GetNext());
-    LLNode<Data> newNode = new LLNode<>(dat, cur.Get());
+    LLNode<Data> prev = PredFind(data);
+    Box<LLNode<Data>> cur_nod = (prev == null ? headref : prev.GetNext());
+    LLNode<Data> new_node = new LLNode<>(data, cur_nod.Get());
 
-    cur.Set(newNode);
-    if (tailref.Get() == pred) tailref.Set(newNode);
+    cur_nod.Set(new_node);
+    if (tailref.Get() == prev) tailref.Set(new_node);
 
     size.Increment();
     return true;
@@ -149,14 +135,14 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
   /* Override specific member functions from RemovableContainer               */
   /* ************************************************************************ */
 
-  public boolean Remove(Data dat) {
-    if (dat == null) return false;
+  public boolean Remove(Data data) {
+    if (data == null) return false;
 
-    LLNode<Data> pred = PredFind(dat);
+    LLNode<Data> pred = PredFind(data);
     Box<LLNode<Data>> cur = (pred == null ? headref : pred.GetNext());
     LLNode<Data> node = cur.Get();
 
-    if (node != null && node.Get().equals(dat)) {
+    if (node != null && node.Get().equals(data)) {
 
       cur.Set(node.GetNext().Get());
       if (tailref.Get() == node) tailref.Set(pred);
@@ -172,29 +158,26 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
   /* Override specific member functions from Sequence                         */
   /* ************************************************************************ */
 
-  public Natural Search(Data dat) {
-    if (dat == null) return null;
+  public Natural Search(Data data) {
+    if (data == null) return null;
 
-    Box<LLNode<Data>> cur = headref;
+    Box<LLNode<Data>> cur_nod = headref;
     long length = size.ToLong();
     long pos = 0;
 
     while (length > 0) {
       long mid = length / 2;
-      Box<LLNode<Data>> next = cur;
-
+      Box<LLNode<Data>> next = cur_nod;
       for (long i = 0; i < mid; i++) next = next.Get().GetNext();
+      int result = (next.Get().Get()).compareTo(data);
 
-      int cmp = (next.Get().Get()).compareTo(dat);
-
-      if (cmp == 0) return Natural.Of(pos + mid);
-        else if (cmp < 0) {
-
-          cur = next.Get().GetNext();
-          pos += mid + 1;
-          length -= mid + 1;
-
-        } else length = mid;
+      if (result == 0) return Natural.Of(pos + mid);
+      else if (result < 0) {
+        cur_nod = next.Get().GetNext();
+        pos += mid + 1;
+        length -= mid + 1;
+        }
+        else length = mid;
       }
 
     return null;
@@ -204,55 +187,50 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
   /* Override specific member functions from SortedSequence                   */
   /* ************************************************************************ */
 
-  public Natural SearchPredecessor(Data dat) {
-    if (dat == null) return null;
+  public Natural SearchPredecessor(Data data) {
+    if (data == null) return null;
 
-    Box<LLNode<Data>> cur = headref;
+    Box<LLNode<Data>> cur_nod = headref;
     long length = size.ToLong();
     long pos = 0;
     long best = -1L;
 
     while (length > 0) {
       long mid = length / 2;
-      Box<LLNode<Data>> next = cur;
-
+      Box<LLNode<Data>> next = cur_nod;
       for (long i = 0; i < mid; i++) next = next.Get().GetNext();
 
-      if ((next.Get().Get()).compareTo(dat) < 0) {
-
+      if ((next.Get().Get()).compareTo(data) < 0) {
         best = pos + mid;
-        cur = next.Get().GetNext();
+        cur_nod = next.Get().GetNext();
         pos += mid + 1;
         length -= mid + 1;
-
-      } else length = mid;
+      }
+      else length = mid;
     }
 
     return (best >= 0 ? Natural.Of(best) : null);
   }
 
-  public Natural SearchSuccessor(Data dat) {
-    if (dat == null) return null;
+  public Natural SearchSuccessor(Data data) {
+    if (data == null) return null;
 
-    Box<LLNode<Data>> cur = headref;
+    Box<LLNode<Data>> cur_nod = headref;
     long length = size.ToLong();
     long pos = 0;
     long best = -1L;
 
     while (length > 0) {
       long mid = length / 2;
-      Box<LLNode<Data>> next = cur;
-
+      Box<LLNode<Data>> next = cur_nod;
       for (long i = 0; i < mid; i++) next = next.Get().GetNext();
 
-      if ((next.Get().Get()).compareTo(dat) > 0) {
-
+      if ((next.Get().Get()).compareTo(data) > 0) {
         best = pos + mid;
         length = mid;
-
-      } else {
-
-        cur = next.Get().GetNext();
+      }
+      else {
+        cur_nod = next.Get().GetNext();
         pos += mid + 1;
         length -= mid + 1;
 
@@ -266,10 +244,10 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
   /* Override specific member functions from OrderedSet                       */
   /* ************************************************************************ */
 
-  public Data Predecessor(Data dat) {
-    if(dat == null || headref.IsNull()) return null;
+  public Data Predecessor(Data data) {
+    if(data == null || headref.IsNull()) return null;
 
-    LLNode<Data> pred = PredFind(dat);
+    LLNode<Data> pred = PredFind(data);
     return (pred != null) ? pred.Get() : null;
   }
 
@@ -277,45 +255,45 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
     PredecessorNRemove(dat);
   }
 
-  public Data PredecessorNRemove(Data dat) {
-    if (dat == null || headref.IsNull()) return null;
+  public Data PredecessorNRemove(Data data) {
+    if (data == null || headref.IsNull()) return null;
 
-    LLNode<Data> predPred = PredPredFind(dat);
-    Box<LLNode<Data>> cur = (predPred == null) ? headref : predPred.GetNext();
+    LLNode<Data> predPred = PredPredFind(data);
+    Box<LLNode<Data>> cur_nod = (predPred == null) ? headref : predPred.GetNext();
 
-    LLNode<Data> node = cur.Get();
-    if (node == null || node.Get().compareTo(dat) >= 0) return null;
+    LLNode<Data> node = cur_nod.Get();
+    if (node == null || node.Get().compareTo(data) >= 0) return null;
 
-    cur.Set(node.GetNext().Get());
+    cur_nod.Set(node.GetNext().Get());
     if (tailref.Get() == node) tailref.Set(predPred);
 
     size.Decrement();
     return node.Get();
   }
 
-  public Data Successor(Data dat) {
-    if (dat == null || headref.IsNull()) return null;
+  public Data Successor(Data data) {
+    if (data == null || headref.IsNull()) return null;
 
-    LLNode<Data> pred = PredSuccFind(dat);
-    Box<LLNode<Data>> cur = (pred == null) ? headref : pred.GetNext();
+    LLNode<Data> pred = PredSuccFind(data);
+    Box<LLNode<Data>> cur_nod = (pred == null) ? headref : pred.GetNext();
 
-    return (!cur.IsNull() ? cur.Get().Get() : null);
+    return (!cur_nod.IsNull() ? cur_nod.Get().Get() : null);
   }
 
-  public void RemoveSuccessor(Data dat) {
-    SuccessorNRemove(dat);
+  public void RemoveSuccessor(Data data) {
+    SuccessorNRemove(data);
   }
 
-  public Data SuccessorNRemove(Data dat) {
-    if (dat == null || headref.IsNull()) return null;
+  public Data SuccessorNRemove(Data data) {
+    if (data == null || headref.IsNull()) return null;
 
-    LLNode<Data> pred = PredSuccFind(dat);
-    Box<LLNode<Data>> cur = (pred == null) ? headref : pred.GetNext();
+    LLNode<Data> pred = PredSuccFind(data);
+    Box<LLNode<Data>> cur_nod = (pred == null) ? headref : pred.GetNext();
 
-    LLNode<Data> node = cur.Get();
+    LLNode<Data> node = cur_nod.Get();
     if (node == null) return null;
 
-    cur.Set(node.GetNext().Get());
+    cur_nod.Set(node.GetNext().Get());
     if (tailref.Get() == node) tailref.Set(pred);
 
     size.Decrement();
@@ -327,33 +305,33 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
   /* ************************************************************************ */
 
 
-  public boolean InsertIfAbsent(Data dat) {
-    if (dat == null) return false;
+  public boolean InsertIfAbsent(Data data) {
+    if (data == null) return false;
 
-    LLNode<Data> pred = PredFind(dat);
-    Box<LLNode<Data>> cur = (pred == null ? headref : pred.GetNext());
-    LLNode<Data> node = cur.Get();
+    LLNode<Data> pred = PredFind(data);
+    Box<LLNode<Data>> cur_nod = (pred == null ? headref : pred.GetNext());
+    LLNode<Data> node = cur_nod.Get();
 
-    if (node != null && node.Get().equals(dat)) return false;
+    if (node != null && node.Get().equals(data)) return false;
 
-    LLNode<Data> newNode = new LLNode<>(dat, node);
-    cur.Set(newNode);
-    if (tailref.Get() == pred) tailref.Set(newNode);
+    LLNode<Data> new_node = new LLNode<>(data, node);
+    cur_nod.Set(new_node);
+    if (tailref.Get() == pred) tailref.Set(new_node);
 
     size.Increment();
     return true;
   }
 
-  public void RemoveOccurrences(Data dat) {
-    if (dat == null || headref.IsNull()) return;
+  public void RemoveOccurrences(Data data) {
+    if (data == null || headref.IsNull()) return;
 
-    LLNode<Data> pred = PredFind(dat);
-    Box<LLNode<Data>> startBox = (pred == null ? headref : pred.GetNext());
+    LLNode<Data> pred = PredFind(data);
+    Box<LLNode<Data>> start_box = (pred == null ? headref : pred.GetNext());
 
-    LLNode<Data> first = startBox.Get();
-    if (first == null || !first.Get().equals(dat)) return;
+    LLNode<Data> first = start_box.Get();
+    if (first == null || !first.Get().equals(data)) return;
 
-    LLNode<Data> last = PredSuccFind(dat);
+    LLNode<Data> last = PredSuccFind(data);
     LLNode<Data> after = last.GetNext().Get();
 
     LLNode<Data> scan = first;
@@ -362,7 +340,7 @@ public class LLSortedChain<Data extends Comparable<? super Data>> extends LLChai
       scan = scan.GetNext().Get();
     }
 
-    startBox.Set(after);
+    start_box.Set(after);
     if (tailref.Get() == last) tailref.Set(pred);
   }
 

@@ -40,7 +40,7 @@ public interface InsertableAtSequence<T extends InsertableAtSequence<T,Data>, Da
 
     long start = ExcIfOutOfBound(from);
     long end   = ExcIfOutOfBound(to);
-    if (start > end) throw new IndexOutOfBoundsException("from (" + start + ") > to (" + end + ")");
+    if (start > end) return null;
 
     T sub = Empty();
     for (long i = start; i <= end; i++) {

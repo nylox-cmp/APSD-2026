@@ -33,8 +33,8 @@ public class LLList<Data> extends LLChainBase<LLList<Data>,Data> implements List
   /* Override specific member functions from MutableIterableContainer         */
   /* ************************************************************************ */
 
-  public MutableForwardIterator<Data> FIterator(){ return new ListFIterator(); }
-  public MutableBackwardIterator<Data> BIterator(){ return new ListBIterator(); }
+  public MutableForwardIterator<Data> FIterator(){ return  super.FIterator(); }
+  public MutableBackwardIterator<Data> BIterator(){ return super.BIterator(); }
 
   /* ************************************************************************ */
   /* Override specific member functions from MutableSequence                  */
@@ -46,7 +46,7 @@ public class LLList<Data> extends LLChainBase<LLList<Data>,Data> implements List
   }
 
   public void SetFirst(Data data){
-    if(IsEmpty()) if(IsEmpty()) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");;
+    if(IsEmpty()) throw new IndexOutOfBoundsException("Index out Of Bound,The Sequence is Empty");;
     headref.Get().Set(data);
   }
 

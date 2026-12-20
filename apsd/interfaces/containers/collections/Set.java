@@ -11,7 +11,7 @@ public interface Set<T extends Set<T,Data>, Data> extends Collection<T,Data> {
   /* Specific member functions of Set                                         */
   /* ************************************************************************ */
 
-  default public boolean IsEqual(Set<?,Data> set){ //TODO devè poter ricevere insiemi inestati verificare se siano uguali o meno
+  default public boolean IsEqual(Set<?,Data> set){
   	if(set == null || set.Size().ToLong() != Size().ToLong()) return false;
   	return !TraverseForward( cur_dat -> {
 	    return !set.Exists(cur_dat);
