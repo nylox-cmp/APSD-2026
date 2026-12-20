@@ -29,15 +29,13 @@ public interface OrderedTraversableContainer<T extends OrderedTraversableContain
 
   default public Data Predecessor(Data data){
   	return FoldForward((cur_dat,prev) -> {
-  	  if(cur_dat != null || cur_dat.compareTo(data) < 0)  return ((prev == null) || cur_dat.compareTo(prev) > 0) ? cur_dat : prev;
-	  return prev;
+  	  return ((cur_dat != null && cur_dat.compareTo(data) < 0) && ((prev == null) || cur_dat.compareTo(prev) > 0)) ? cur_dat : prev;
   	},(Data) null);
   }
 
   default public Data Successor(Data data){
   return FoldForward((cur_dat,succ) -> {
-      if (cur_dat != null || cur_dat.compareTo(data) > 0) return (succ == null || cur_dat.compareTo(succ) < 0) ? cur_dat : succ;
-      return succ;
+      return ((cur_dat != null && cur_dat.compareTo(data) > 0) && (succ == null || cur_dat.compareTo(succ) < 0)) ? cur_dat : succ;
   	},(Data) null);
   }
 

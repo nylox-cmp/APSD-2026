@@ -23,7 +23,7 @@ public interface OrderedSequence<T extends OrderedSequence<T, Data>, Data extend
 
   	for(long i = 0;i < Size().ToLong();i++){
 		  Data cur_dat = iter.DataNNext();
-		  if((cur_dat != null && cur_dat.compareTo(data) < 0) && (prev == null || cur_dat.compareTo(prev) > 0)){
+		  if((cur_dat != null && cur_dat.compareTo(data) < 0) && (prev == null || cur_dat.compareTo(prev) >= 0)){
 		    prev = cur_dat;
 			pos = Natural.Of(i);
 		}
@@ -40,7 +40,7 @@ public interface OrderedSequence<T extends OrderedSequence<T, Data>, Data extend
 
   	for(long i = 0;i < Size().ToLong();i++){
 		  Data cur_dat = iter.DataNNext();
-		  if((cur_dat == null && cur_dat.compareTo(data) > 0) || (succ == null || cur_dat.compareTo(succ) < 0)){
+		  if((cur_dat != null && cur_dat.compareTo(data) > 0) && (succ == null || cur_dat.compareTo(succ) < 0)){
 			  succ = cur_dat;
 			  pos = Natural.Of(i);
 		}
